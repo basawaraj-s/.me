@@ -120,6 +120,11 @@
   align-items: start;
 }
 
+.exp-layout--single {
+  grid-template-columns: 1fr;
+  max-width: 720px;
+}
+
 .exp-block__head {
   padding-bottom: var(--s-3);
   border-bottom: 1px solid var(--card-border);
