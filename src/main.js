@@ -47,12 +47,36 @@ document.addEventListener('DOMContentLoaded', () => {
     }),
   );
 
-  // The greeting controls the body's reveal and the keyboard/menu gate.
-  initGreeting(() => {
+  const enterStage = () => {
     navigation?.intro();
     avatar?.resize();
     glitchGrid?.resize();
     const hash = window.location.hash.replace('#', '') || 'me';
     navigation?.setPage(hash, false);
-  });
+  };
+
+  // Fail-safe: ensure the stage is never permanently hidden if greeting fails.
+  const revealFallback = setTimeout(() => {
+    if (!window.__portfolioReady) {
+      window.__portfolioReady = true;
+      document.body.classList.add('reveal', 'greeting-off');
+      document.body.setAttribute('aria-busy', 'false');
+      enterStage();
+    }
+  }, 9000);
+
+  // The greeting controls the body's reveal and the keyboard/menu gate.
+  try {
+    initGreeting(() => {
+      clearTimeout(revealFallback);
+      enterStage();
+    });
+  } catch (error) {
+    console.warn('[initGreeting]', error);
+    clearTimeout(revealFallback);
+    window.__portfolioReady = true;
+    document.body.classList.add('reveal', 'greeting-off');
+    document.body.setAttribute('aria-busy', 'false');
+    enterStage();
+  }
 });
