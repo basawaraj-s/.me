@@ -18,7 +18,7 @@
   padding: var(--s-2);
   background: var(--pill-bg);
   border: 1px solid var(--pill-border);
-  border-radius: 11px;
+  border-radius: 16px;
   box-shadow: var(--overlay-shadow);
   opacity: 0;
   visibility: hidden;
@@ -107,6 +107,11 @@
 .ctx-item.ctx-focused {
   background: var(--icon-bg-hover);
   color: var(--fg-hover);
+}
+
+.ctx-item:focus-visible {
+  outline: 2px solid var(--stamp);
+  outline-offset: -2px;
 }
 
 .ctx-item:active {

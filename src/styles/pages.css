@@ -30,14 +30,6 @@
   flex: 1 0 auto;
   padding: clamp(96px, 12vh, 128px) var(--page-gutter) var(--s-8);
   background: var(--page-bg);
-  background-image: radial-gradient(85% 55% at 50% 0%, color-mix(in srgb, var(--beige) 26%, transparent), transparent 72%);
-  border-bottom: 1px solid var(--proj-line);
-  box-shadow: 0 12px 32px -12px rgba(48, 50, 54, .14);
-}
-
-[data-theme="dark"] .page__inner {
-  background-image: radial-gradient(85% 55% at 50% 0%, color-mix(in srgb, var(--charcoal) 45%, transparent), transparent 72%);
-  box-shadow: 0 14px 36px -12px rgba(0, 0, 0, .45);
 }
 
 /* ============================================================
@@ -68,10 +60,10 @@
 }
 
 .sheet__head h1 {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 4.5vw, 3rem);
-  font-weight: 400;
-  letter-spacing: -0.03em;
+  font-family: var(--font-display);
+  font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: -0.035em;
   line-height: 1.06;
   color: var(--text);
   margin: 0 0 var(--s-3);
@@ -100,9 +92,9 @@
 }
 
 .section-head h2 {
-  font-family: var(--font-serif);
-  font-size: clamp(22px, 2.6vw, 28px);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 2.4vw, 1.75rem);
+  font-weight: 700;
   letter-spacing: -0.025em;
   color: var(--text);
   margin: 0;
@@ -225,10 +217,10 @@
 .exp-tool-items li {
   font-family: var(--font-mono);
   font-size: 13px;
-  padding: 6px var(--s-3);
-  border-radius: 8px;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
   border: 1px solid var(--card-border);
-  background: var(--proj-layer-1);
+  background: var(--proj-layer-2);
   color: var(--card-impact);
 }
 

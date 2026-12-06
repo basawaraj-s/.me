@@ -9,6 +9,7 @@ _backup/
 .agents/
 skills-lock.json
 _preserved/
-
+/# Logs
+*.log
 
  

@@ -1,5 +1,5 @@
 /* ============================================================
-   02 · STAGE & 09 · FOOTER
+   02 · STAGE
    ============================================================ */
 .stage {
   position: fixed;
@@ -27,11 +27,11 @@
   inset: 0;
   z-index: 0;
   pointer-events: none;
-  background: radial-gradient(85% 55% at 50% 0%, color-mix(in srgb, var(--beige) 26%, transparent), transparent 72%);
+  background: radial-gradient(85% 55% at 50% 0%, color-mix(in srgb, var(--stamp) 5%, transparent), transparent 72%);
 }
 
 [data-theme="dark"] .stage::before {
-  background: radial-gradient(85% 55% at 50% 0%, color-mix(in srgb, var(--charcoal) 45%, transparent), transparent 72%);
+  background: radial-gradient(85% 55% at 50% 0%, color-mix(in srgb, var(--stamp) 9%, transparent), transparent 72%);
 }
 
 body.reveal .stage {

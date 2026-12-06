@@ -12,9 +12,16 @@
     padding: 0;
   }
 
-  .quality-band-name,
+  .quality-band-name {
+    font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  }
+
+  .quality-quote-wrap {
+    align-items: center;
+  }
+
   .quality-band-quote {
-    font-size: clamp(0.85rem, 1.35vw, 1rem);
+    font-size: clamp(0.9rem, 1.35vw, 1.05rem);
   }
 }
 
@@ -54,16 +61,22 @@
   }
 
   .quality-band-name {
-    font-size: clamp(1.15rem, 4.8vw, 1.35rem);
-    font-weight: 400;
-    letter-spacing: -0.015em;
+    font-size: clamp(1.2rem, 5vw, 1.45rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+  }
+
+  .quality-quote-wrap {
+    align-items: center;
   }
 
   .quality-band-quote {
     display: block;
-    font-size: clamp(0.85rem, 3.4vw, 0.95rem);
+    font-family: var(--font);
+    font-size: clamp(0.95rem, 3.6vw, 1.05rem);
+    font-weight: 500;
+    font-style: normal;
     color: var(--text-muted);
-    font-style: italic;
     white-space: normal;
     text-wrap: balance;
   }
@@ -108,20 +121,20 @@
     max-height: 46px;
     padding: var(--s-1);
     gap: var(--s-1);
-    border-radius: var(--r-surface);
+    border-radius: var(--r-pill);
   }
 
   .pill__thumb {
     width: 38px;
     height: 38px;
-    border-radius: 10px;
+    border-radius: var(--r-thumb);
   }
 
   .item,
   .item--resume {
     width: 38px;
     height: 38px;
-    border-radius: 10px;
+    border-radius: var(--r-thumb);
   }
 
   .item::after,
@@ -198,10 +211,6 @@
 
   .page__inner {
     padding-top: max(var(--s-8), calc(env(safe-area-inset-top, 0px) + 56px));
-    padding-inline: var(--s-3);
-  }
-
-  .site-footer {
     padding-inline: var(--s-3);
   }
 }

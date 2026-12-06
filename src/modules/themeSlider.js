@@ -201,7 +201,7 @@ export function initThemeSlider() {
     updateAriaState();
 
     const metaThemeColors = document.querySelectorAll('meta[name="theme-color"]');
-    const color = target === 'dark' ? '#242629' : '#f5f5f5';
+    const color = target === 'dark' ? '#16161a' : '#fffafa';
     metaThemeColors.forEach(meta => meta.setAttribute('content', color));
 
     requestAnimationFrame(() => {

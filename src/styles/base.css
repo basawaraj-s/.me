@@ -29,7 +29,6 @@ body {
 
 .avatar,
 .pill,
-.site-footer,
 .greeting {
   user-select: none;
   -webkit-user-select: none;
@@ -37,7 +36,7 @@ body {
 
 ::selection {
   background: var(--stamp);
-  color: var(--off-white);
+  color: #ffffff;
 }
 
 .sr-only {

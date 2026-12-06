@@ -55,7 +55,7 @@
 .card:focus-visible {
   border-color: var(--card-hover-border);
   background-color: var(--card-hover-bg);
-  outline: 2px solid var(--text);
+  outline: 2px solid var(--stamp);
   outline-offset: 2px;
 }
 
@@ -173,6 +173,10 @@
   z-index: 2;
   transition: color var(--dur-fade) var(--ease-color);
   user-select: none;
+}
+
+.card.is-expanded {
+  border-color: color-mix(in srgb, var(--stamp) 42%, var(--card-border));
 }
 
 .card.is-expanded .expand-hint {

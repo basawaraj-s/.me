@@ -163,7 +163,6 @@ export function initNavigation(options = {}) {
     next.classList.add('is-active');
     currentPage = next;
     if (pageEl) pageEl.scrollTop = 0;
-    requestAnimationFrame(updateFooterParallax);
     if (onPageChange) {
       onPageChange(PAGE_LABELS[next.dataset.page] || 'Me', 0);
     }
@@ -306,61 +305,6 @@ export function initNavigation(options = {}) {
       resumeBtn.addEventListener('animationend', () => resumeBtn.classList.remove('nudge'), { once: true });
     });
   }
-
-  const siteFooter = document.getElementById('siteFooter');
-  const footerInner = document.getElementById('footerInner');
-  let footerRaf = null;
-
-  function updateFooterParallax() {
-    footerRaf = null;
-    if (!pageEl || !siteFooter || !footerInner) return;
-    if (REDUCED || window.innerHeight <= 520) {
-      footerInner.style.transform = '';
-      return;
-    }
-    const footerH = siteFooter.offsetHeight;
-    if (!footerH) return;
-    const maxScroll = Math.max(0, pageEl.scrollHeight - pageEl.clientHeight);
-    if (maxScroll <= 0) {
-      footerInner.style.transform = '';
-      return;
-    }
-    const remaining = Math.max(0, maxScroll - pageEl.scrollTop);
-    const progress = 1 - Math.min(1, remaining / footerH);
-    const offset = Math.round((1 - progress) * -24);
-    footerInner.style.transform = progress >= 1 ? '' : `translate3d(0, ${offset}px, 0)`;
-  }
-
-  function scheduleFooterParallax() {
-    if (!footerRaf) {
-      footerRaf = requestAnimationFrame(updateFooterParallax);
-    }
-  }
-
-  if (pageEl && siteFooter && footerInner) {
-    pageEl.addEventListener('scroll', scheduleFooterParallax, { passive: true });
-    window.addEventListener('resize', scheduleFooterParallax, { passive: true });
-  }
-
-  const footerTopBtn = document.getElementById('footerTopBtn');
-  if (footerTopBtn && pageEl) {
-    footerTopBtn.addEventListener('click', () => {
-      pageEl.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
-    });
-  }
-
-  document.querySelectorAll('[data-footer-nav]').forEach(link => {
-    link.addEventListener('click', (e) => {
-      const pageId = link.getAttribute('data-footer-nav');
-      if (!pageId) return;
-      e.preventDefault();
-      if (pageId === targetId && pageEl) {
-        pageEl.scrollTo({ top: 0, behavior: REDUCED ? 'auto' : 'smooth' });
-      } else {
-        setPage(pageId, true);
-      }
-    });
-  });
 
   return {
     intro,

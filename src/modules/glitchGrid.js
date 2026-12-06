@@ -70,7 +70,7 @@ export function initGlitchGrid() {
     ctx.clearRect(0, 0, width, height);
 
     const isDark = document.documentElement.dataset.theme === 'dark';
-    const rgb = isDark ? '216, 214, 201' : '82, 85, 90';
+    const rgb = isDark ? '196, 167, 242' : '91, 40, 150';
 
     for (let i = activeCells.length - 1; i >= 0; i--) {
       const cell = activeCells[i];
