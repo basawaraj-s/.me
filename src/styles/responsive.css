@@ -1,0 +1,298 @@
+/* ============================================================
+   10 · RESPONSIVE & ADAPTIVE LAYOUT
+   ============================================================ */
+
+/* ---------- TABLETS (561px - 860px) ---------- */
+@media (min-width: 561px) and (max-width: 860px) {
+  :root {
+    --size: clamp(120px, 18vmin, 168px);
+  }
+
+  .quality-band {
+    padding: 0;
+  }
+
+  .quality-band-name,
+  .quality-band-quote {
+    font-size: clamp(0.85rem, 1.35vw, 1rem);
+  }
+}
+
+/* ---------- MOBILE PHONES (<= 560px) ---------- */
+@media (max-width: 560px) {
+  :root {
+    --size: clamp(120px, 34vmin, 160px);
+  }
+
+  .me-hero {
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--s-4);
+  }
+
+  .quality-avatar {
+    order: 1;
+  }
+
+  .quality-band {
+    order: 2;
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    height: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--s-2);
+    padding: 0 var(--s-4);
+    text-align: center;
+  }
+
+  .quality-band-name {
+    font-size: clamp(1.15rem, 4.8vw, 1.35rem);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+  }
+
+  .quality-band-quote {
+    display: block;
+    font-size: clamp(0.85rem, 3.4vw, 0.95rem);
+    color: var(--text-muted);
+    font-style: italic;
+    white-space: normal;
+    text-wrap: balance;
+  }
+
+  .quality-bio {
+    font-size: clamp(0.9rem, 3.8vw, 1.02rem);
+    line-height: 1.65;
+    padding-inline: 0;
+  }
+}
+
+/* ---------- COMPACT PHONES & SAFE AREAS (<= 520px) ---------- */
+@media (max-width: 520px) {
+  .stage {
+    inset: 0;
+    border-radius: 0;
+  }
+
+  .theme-slider[data-side="left"],
+  .theme-slider:not([data-side="right"]) {
+    left: 0;
+  }
+
+  .theme-slider[data-side="right"] {
+    right: 0;
+  }
+
+  .theme-handle {
+    width: 20px;
+    height: 38px;
+    padding-left: 1px;
+  }
+
+  .theme-icon {
+    width: 12px;
+    height: 12px;
+  }
+
+  .pill {
+    top: max(var(--s-3), env(safe-area-inset-top, var(--s-3)));
+    height: 46px;
+    max-height: 46px;
+    padding: var(--s-1);
+    gap: var(--s-1);
+    border-radius: var(--r-surface);
+  }
+
+  .pill__thumb {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .item,
+  .item--resume {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .item::after,
+  .item--resume::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    right: -3px;
+    bottom: -4px;
+    left: -3px;
+  }
+
+  .page__inner {
+    padding-top: max(72px, calc(env(safe-area-inset-top, 0px) + var(--s-8)));
+    padding-right: max(var(--s-4), env(safe-area-inset-right, 0px));
+    padding-bottom: max(var(--s-7), calc(env(safe-area-inset-bottom, 0px) + var(--s-6)));
+    padding-left: max(var(--s-4), env(safe-area-inset-left, 0px));
+  }
+
+  .sheet__head h1 {
+    font-size: clamp(1.85rem, 7vw, 2.3rem);
+    letter-spacing: -0.025em;
+    margin-bottom: var(--s-3);
+  }
+
+  .sheet__head p {
+    font-size: 15px;
+    line-height: 1.55;
+    margin-bottom: 0;
+  }
+
+  .hellos {
+    padding: 1rem;
+  }
+
+  .hello-item {
+    font-size: clamp(2.5rem, 13vw, 9.5rem);
+  }
+
+  .nice-message {
+    font-size: clamp(1.5rem, 7.5vw, 5.2rem);
+  }
+}
+
+/* ---------- ULTRA COMPACT (<= 360px) ---------- */
+@media (max-width: 360px) {
+  .pill {
+    padding: var(--s-1);
+    gap: 2px;
+    height: 42px;
+    max-height: 42px;
+  }
+
+  .pill__thumb,
+  .item,
+  .item--resume {
+    width: 34px;
+    height: 34px;
+  }
+
+  .item::after,
+  .item--resume::after {
+    top: -5px;
+    right: -5px;
+    bottom: -5px;
+    left: -5px;
+  }
+
+  .item svg,
+  .item--resume svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .page__inner {
+    padding-top: max(var(--s-8), calc(env(safe-area-inset-top, 0px) + 56px));
+    padding-inline: var(--s-3);
+  }
+
+  .site-footer {
+    padding-inline: var(--s-3);
+  }
+}
+
+/* ---------- SHORT VIEWPORTS / MOBILE LANDSCAPE (<= 500px height) ---------- */
+@media (max-height: 500px) {
+  :root {
+    --size: clamp(100px, 28vmin, 140px);
+  }
+
+  .pill {
+    top: 6px;
+    height: 40px;
+    max-height: 40px;
+    padding: 2px;
+  }
+
+  .pill__thumb,
+  .item,
+  .item--resume {
+    width: 34px;
+    height: 34px;
+  }
+
+  .item::after,
+  .item--resume::after {
+    top: -5px;
+    right: -5px;
+    bottom: -5px;
+    left: -5px;
+  }
+
+  .page__inner {
+    padding-top: 56px;
+    padding-bottom: var(--s-6);
+  }
+
+  #page-me.is-active,
+  .page-section[data-page="me"].is-active {
+    gap: var(--s-4);
+    margin-block: 0;
+  }
+
+  .me-hero {
+    gap: var(--s-3);
+  }
+}
+
+/* ---------- WIDE DESKTOPS (>= 960px) ---------- */
+@media (min-width: 960px) {
+  :root {
+    --page-gutter: clamp(48px, 6vw, 96px);
+  }
+
+  .page__inner {
+    padding: clamp(104px, 13vh, 136px) var(--page-gutter) var(--s-8);
+  }
+}
+
+/* ---------- REDUCED MOTION (Aligned with Animate UI Rule A1) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .hellos.explode .char {
+    animation: none !important;
+  }
+
+  .item {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .label__text > span {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .toast,
+  .ctx-menu,
+  .card,
+  .item,
+  .item--resume,
+  .theme-handle {
+    transform: none !important;
+  }
+
+  .pill__thumb {
+    transition: none !important;
+  }
+}

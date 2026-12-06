@@ -3,31 +3,46 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="color-scheme" content="light dark">
     <meta name="description" content="Basawaraj — AI/ML engineer specializing in applied machine learning, neural architectures, data pipelines, and developer tooling.">
     <meta name="author" content="Basawaraj">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f3f5">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090b">
-    <meta property="og:title" content="Basawaraj — Can machines really think?">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f5">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#242629">
+    <meta property="og:title" content="Basawaraj — AI/ML Engineer">
     <meta property="og:description" content="AI/ML engineer building applied machine learning models, data pipelines, and intelligent systems.">
     <meta property="og:type" content="website">
-    <title>Basawaraj — Can machines really think?</title>
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Basawaraj — AI/ML Engineer">
+    <meta name="twitter:description" content="AI/ML engineer building applied machine learning models, data pipelines, and intelligent systems.">
+    <title>Basawaraj — AI/ML Engineer</title>
 
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23121212'/><circle cx='50' cy='50' r='38' fill='%23ffffff'/><circle cx='50' cy='50' r='24' fill='%23ff1205'/></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23303236'/><circle cx='50' cy='50' r='38' fill='%23f5f5f5'/><circle cx='50' cy='50' r='24' fill='%23e65416'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="image" href="/photo.webp" fetchpriority="high">
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
+        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap"
+        rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript>
+        <link
+            href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap"
+            rel="stylesheet">
+    </noscript>
 
+    <!-- Instant Theme Detection Script (prevents FOUC) -->
     <script>
-        const savedTheme = localStorage.getItem('theme');
+        let savedTheme = null;
+        try {
+            savedTheme = localStorage.getItem('theme');
+        } catch (error) {
+            // Storage may be unavailable in private or restricted browsing modes.
+        }
         const systemDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-        document.documentElement.dataset.theme = savedTheme || (systemDark ? 'dark' : 'light');
+        document.documentElement.dataset.theme =
+            (savedTheme === 'dark' || savedTheme === 'light' ? savedTheme : null) ||
+            (systemDark ? 'dark' : 'light');
     </script>
-
-    <link rel="stylesheet" href="style.css">
 
     <noscript>
         <style>
@@ -58,40 +73,37 @@
                 opacity: 1 !important;
                 transform: none !important;
             }
-
-            .coming-soon .type-char {
-                opacity: 1 !important;
-            }
-
-            .type-cursor {
-                display: none !important;
-            }
-
             .theme-slider {
                 opacity: 1 !important;
                 visibility: visible !important;
                 pointer-events: auto !important;
-            }
-        </style>
+            }        </style>
     </noscript>
+
+    <!-- Prevent flash of unstyled stage/menus before main.css & greeting finish -->
+    <style>
+        .stage,
+        .ctx-menu,
+        .toast {
+            opacity: 0;
+            visibility: hidden;
+        }
+    </style>
 </head>
 
 <body aria-busy="true">
 
+    <a class="skip-link" href="#page">Skip to content</a>
+
+    <!-- GREETING / INTRO SPLASH -->
     <div class="greeting" id="greeting" aria-hidden="true">
         <div class="hellos" id="hellos" aria-live="polite"></div>
     </div>
-
-    <div id="cursor" aria-hidden="true">
-        <span class="dot"></span>
-        <span class="label"></span>
-    </div>
-
     <!-- THEME SLIDER (drag or click for real-time dual-theme split transition) -->
     <div class="theme-split-line" id="themeSplitLine" aria-hidden="true"></div>
     <div class="theme-slider" id="themeSlider" aria-label="Theme mode switcher">
         <button class="theme-handle" id="themeHandle" type="button" aria-label="Toggle theme mode"
-            aria-pressed="false" data-cursor="Slide for White">
+            aria-pressed="false">
             <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
                 stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                 class="theme-icon theme-icon--sun" aria-hidden="true">
@@ -113,36 +125,42 @@
         </button>
     </div>
 
+    <!-- MAIN STAGE -->
     <div class="stage" id="stage">
+        <canvas id="glitchCanvas" class="glitch-bg" aria-hidden="true"></canvas>
 
-        <nav class="pill" id="pill" aria-label="Primary navigation" role="tablist">
-            <span class="pill__thumb" id="pillThumb" aria-hidden="true"></span>
+        <!-- FLOATING NAVIGATION PILL -->
+        <nav class="pill" id="pill" aria-label="Primary navigation">
+            <div class="pill__tabs" role="tablist" aria-label="Sections">
+                <span class="pill__thumb" id="pillThumb" aria-hidden="true"></span>
 
-            <button class="item is-active" style="--i:0" data-page="me" data-cursor="Me" aria-label="Me section"
-                role="tab" aria-selected="true" id="tab-me" aria-controls="page-me">
-                <i data-lucide="user"></i>
-            </button>
-            <button class="item" style="--i:1" data-page="projects" data-cursor="Projects"
-                aria-label="Projects section" role="tab" aria-selected="false" id="tab-projects"
-                aria-controls="page-projects">
-                <i data-lucide="folder"></i>
-            </button>
-            <button class="item" style="--i:2" data-page="experience" data-cursor="Experience"
-                aria-label="Experience section" role="tab" aria-selected="false" id="tab-experience"
-                aria-controls="page-experience">
-                <i data-lucide="briefcase"></i>
-            </button>
+                <button class="item is-active" style="--i:0" data-page="me" aria-label="Me section"
+                    role="tab" aria-selected="true" id="tab-me" aria-controls="page-me">
+                    <i data-lucide="user"></i>
+                </button>
+                <button class="item" style="--i:1" data-page="projects"
+                    aria-label="Projects section" role="tab" aria-selected="false" id="tab-projects"
+                    aria-controls="page-projects">
+                    <i data-lucide="folder"></i>
+                </button>
+                <button class="item" style="--i:2" data-page="experience"
+                    aria-label="Experience section" role="tab" aria-selected="false" id="tab-experience"
+                    aria-controls="page-experience">
+                    <i data-lucide="briefcase"></i>
+                </button>
+            </div>
 
-            <button class="item item--resume" id="resumeBtn" type="button" style="--i:3" data-cursor="Resume · soon"
+            <button class="item item--resume" id="resumeBtn" type="button" style="--i:3"
                 aria-label="Download resume (coming soon)">
                 <i data-lucide="download"></i>
             </button>
         </nav>
 
-        <main class="page" id="page">
-            <div class="page__inner">
+        <div class="page" id="page" tabindex="-1">
+            <main class="page__inner">
 
-                <section id="page-me" class="page-section" data-page="me" role="tabpanel" aria-labelledby="tab-me">
+                <!-- SECTION: ME -->
+                <section id="page-me" class="page-section is-active" data-page="me" role="tabpanel" aria-labelledby="tab-me">
                     <div class="me-hero">
                         <div class="quality-band">
                             <h1 class="quality-band-name">Basawaraj</h1>
@@ -165,54 +183,200 @@
                     </p>
                 </section>
 
+                <!-- SECTION: PROJECTS -->
                 <section id="page-projects" class="page-section" data-page="projects" role="tabpanel"
                     aria-labelledby="tab-projects">
                     <header class="sheet__head">
-                        <h1 data-enter>Selected Works</h1>
-                        <p data-enter>Work in applied machine learning: models, data pipelines, and the tooling
-                            around them.</p>
+                        <h1 data-enter>Projects</h1>
+                        <p data-enter>Product prototypes, marketplace systems, and early engineering builds.</p>
                     </header>
 
-                    <div class="exp-section" data-enter>
-                        <p class="coming-soon" id="projectsComingSoon" data-text="Still have to vibe code">Still have to
-                            vibe code</p>
+                    <div class="proj-featured-wrap" data-enter>
+                        <div class="section-head proj-section-head">
+                            <h2 id="proj-featured-heading">Featured project</h2>
+                            <span>Marketplace</span>
+                        </div>
+                        <article class="proj-featured" id="projFeatured">
+                            <span class="proj-tab-label">Flagship</span>
+                            <h3>EquipLease.</h3>
+                            <div>
+                                <p class="proj-feature-copy">Roadside and bulk machinery rental platform: the project
+                                    that showed me how real-world stakeholders look for and buy the best product.</p>
+                                <button type="button" class="proj-plain-link" id="projFeaturedOpen">
+                                    Open EquipLease <span aria-hidden="true">↗</span>
+                                </button>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="proj-archive" data-enter>
+                        <div class="section-head proj-section-head">
+                            <h2 id="proj-archive-heading">Selected projects</h2>
+                            <span id="projCount">3 projects</span>
+                        </div>
+                        <div class="proj-grid" id="projGrid"></div>
+                        <p class="proj-archive-note">Select a folder tab to browse its files. Open a project to read more.</p>
+                    </div>
+
+                    <div class="cards-wrapper" data-enter>
+                        <!-- ================= LEARNING ================= -->
+                        <section class="section" aria-labelledby="learning-heading">
+                            <div class="section-head">
+                                <h2 id="learning-heading">Learning</h2>
+                                <span>1 certificate</span>
+                            </div>
+
+                            <ol class="card-list">
+                                <li>
+                                    <div class="card" role="button" tabindex="0" aria-expanded="false">
+                                        <div class="card-inner">
+                                            <div class="logo e" aria-hidden="true">MF</div>
+                                            <div class="content">
+                                                <div class="top">
+                                                    <h3 class="role">McKinsey Forward Program</h3>
+                                                    <span class="year">2024</span>
+                                                </div>
+                                                <p class="org">McKinsey &amp; Company · Forward</p>
+                                                <p class="meta">Cohort-based · 10 weeks</p>
+                                                <div class="scope">
+                                                    <div class="scope-inner">
+                                                        <p class="impact">Completed the adaptive leadership, structured problem-solving, and communication track; applied the toolkit to a live team capstone.</p>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <span class="expand-hint" aria-hidden="true">+</span>
+                                    </div>
+                                </li>
+                            </ol>
+                        </section>
                     </div>
                 </section>
 
+                <!-- SECTION: EXPERIENCE -->
                 <section id="page-experience" class="page-section" data-page="experience" role="tabpanel"
                     aria-labelledby="tab-experience">
                     <header class="sheet__head">
                         <h1 data-enter>Experience</h1>
-                        <p data-enter>A snapshot of where I’ve worked, what I’ve built, and the tools I reach for
-                            every day.</p>
+                        <p data-enter>Where I’ve led builds, learned structured problem-solving, and the tools I use day to day.</p>
                     </header>
 
-                    <div class="exp-section" data-enter>
-                        <p class="coming-soon" id="experienceComingSoon" data-text="Still have to vibe code">Still have
-                            to vibe code</p>
+                    <div class="exp-layout" data-enter>
+                        <div class="exp-block">
+                            <div class="section-head exp-block__head">
+                                <h2>Milestones</h2>
+                                <span>3 entries</span>
+                            </div>
+                            <ol class="exp-list">
+                                <li class="exp-item">
+                                    <div class="exp-item__top">
+                                        <h3 class="exp-item__role">Team Lead · tech_tribe</h3>
+                                        <span class="exp-item__meta">Robotics</span>
+                                    </div>
+                                    <p class="exp-item__desc">Led a small hardware crew building our first robo-race bot, coordinating chassis balance, motor drive tuning, and race-day troubleshooting.</p>
+                                </li>
+                                <li class="exp-item">
+                                    <div class="exp-item__top">
+                                        <h3 class="exp-item__role">McKinsey Forward Program</h3>
+                                        <span class="exp-item__meta">2024 · 10 weeks</span>
+                                    </div>
+                                    <p class="exp-item__desc">Completed the cohort track in adaptive leadership, structured problem-solving, and communication, applied to a live team capstone.</p>
+                                </li>
+                                <li class="exp-item">
+                                    <div class="exp-item__top">
+                                        <h3 class="exp-item__role">Applied ML &amp; Product Builds</h3>
+                                        <span class="exp-item__meta">Final-year B.E.</span>
+                                    </div>
+                                    <p class="exp-item__desc">Designing machine learning systems from first principles alongside full-stack prototypes including EquipLease and NearbyNest.</p>
+                                </li>
+                            </ol>
+                        </div>
+
+                        <div class="exp-block">
+                            <div class="section-head exp-block__head">
+                                <h2>Tooling</h2>
+                                <span>Core stack</span>
+                            </div>
+                            <div class="exp-tools">
+                                <div class="exp-tool-group">
+                                    <h3 class="exp-tool-label">ML &amp; Data</h3>
+                                    <ul class="exp-tool-items">
+                                        <li>Python</li>
+                                        <li>PyTorch</li>
+                                        <li>Scikit-learn</li>
+                                        <li>SQL</li>
+                                    </ul>
+                                </div>
+                                <div class="exp-tool-group">
+                                    <h3 class="exp-tool-label">Web &amp; Interface</h3>
+                                    <ul class="exp-tool-items">
+                                        <li>JavaScript</li>
+                                        <li>HTML &amp; CSS</li>
+                                        <li>GSAP</li>
+                                        <li>Vite</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </section>
 
-            </div>
-        </main>
+            </main>
 
-        <footer class="site-footer" role="contentinfo">
-            <span class="footer-seg footer-seg--left">
-                <span class="footer-dot" aria-hidden="true"></span>
-                <span>© 2026 Basawaraj</span>
-            </span>
+            <!-- SITE FOOTER (Parallax reveal behind page curtain) -->
+            <footer class="site-footer" id="siteFooter" role="contentinfo">
+                <div class="footer-inner" id="footerInner">
+                    <div class="footer-top">
+                        <div class="footer-brand">
+                            <p class="footer-title">
+                                <span class="footer-dot" aria-hidden="true"></span>
+                                Basawaraj
+                            </p>
+                            <p class="footer-summary">Final-year engineering student building applied ML systems and product prototypes.</p>
+                        </div>
 
-            <span class="footer-seg footer-seg--right">
-                <a class="footer-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
-                    aria-label="LinkedIn (opens in a new tab)">
-                    LinkedIn <span class="ext" aria-hidden="true">↗</span>
-                </a>
-                <a class="footer-link" href="https://github.com/basawaraj-s" target="_blank" rel="noopener noreferrer"
-                    aria-label="GitHub (opens in a new tab)">
-                    GitHub <span class="ext" aria-hidden="true">↗</span>
-                </a>
-            </span>
-        </footer>
+                        <div class="footer-col">
+                            <p class="footer-col__title">Pages</p>
+                            <ul class="footer-nav">
+                                <li><button type="button" class="footer-link" data-footer-nav="me">Me</button></li>
+                                <li><button type="button" class="footer-link" data-footer-nav="projects">Projects</button></li>
+                                <li><button type="button" class="footer-link" data-footer-nav="experience">Experience</button></li>
+                            </ul>
+                        </div>
+
+                        <div class="footer-col">
+                            <p class="footer-col__title">Elsewhere</p>
+                            <ul class="footer-nav">
+                                <li>
+                                    <a class="footer-link" href="https://github.com/basawaraj-s" target="_blank" rel="noopener noreferrer"
+                                        aria-label="GitHub (opens in a new tab)">
+                                        GitHub <span class="ext" aria-hidden="true">↗</span>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a class="footer-link" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"
+                                        aria-label="LinkedIn (opens in a new tab)">
+                                        LinkedIn <span class="ext" aria-hidden="true">↗</span>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="footer-bottom">
+                        <span class="footer-seg footer-seg--left">
+                            <span>© 2026 Basawaraj</span>
+                            <span class="footer-sep" aria-hidden="true">·</span>
+                            <span class="footer-domain">basawaraj.me</span>
+                        </span>
+
+                        <button type="button" class="footer-link footer-top-btn" id="footerTopBtn">
+                            Back to top <span class="ext ext--up" aria-hidden="true">↑</span>
+                        </button>
+                    </div>
+                </div>
+            </footer>
+        </div>
     </div>
 
     <!-- CONTEXT MENU -->
@@ -233,6 +397,14 @@
                     <span class="ctx-icon"><i data-lucide="briefcase"></i></span>
                     <span class="ctx-label">Experience</span>
                     <span class="ctx-shortcut">3</span>
+                </button>
+            </div>
+            <div class="ctx-divider" role="separator"></div>
+            <div class="ctx-group">
+                <button class="ctx-item" role="menuitem" data-action="refresh" tabindex="-1">
+                    <span class="ctx-icon"><i data-lucide="rotate-cw"></i></span>
+                    <span class="ctx-label">Refresh page</span>
+                    <span class="ctx-shortcut">↻</span>
                 </button>
             </div>
             <div class="ctx-divider" role="separator"></div>
@@ -270,11 +442,28 @@
         </div>
     </div>
 
+    <!-- TOAST NOTIFICATION -->
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-    <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-    <script src="script.js"></script>
+    <!-- PROJECT READER DIALOG -->
+    <dialog id="projectDialog" class="proj-dialog" aria-label="Project details">
+        <div class="proj-shade"></div>
+        <div class="proj-reader-scroll" id="projReaderScroll" inert>
+            <div class="proj-reader-shell">
+                <div class="proj-reader-top">
+                    <span id="projBreadcrumb">Selected projects</span>
+                    <button type="button" id="projClose">Close project <span aria-hidden="true">×</span></button>
+                </div>
+                <article class="proj-reader" id="projReader">
+                    <nav class="proj-reader-nav" id="projReaderNav" role="tablist" aria-label="Project sections"></nav>
+                    <div class="proj-reading-content" id="projReadingContent" role="tabpanel" tabindex="0"></div>
+                </article>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- VITE ENTRY POINT -->
+    <script type="module" src="/src/main.js"></script>
 </body>
 
 </html>

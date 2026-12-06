@@ -1,0 +1,201 @@
+/* ============================================================
+   CUSTOM CONTEXT MENU
+   Aligned with Animate UI Menu recipe & tokens
+   ============================================================ */
+.ctx-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  background: transparent;
+  pointer-events: auto;
+}
+
+.ctx-menu {
+  position: fixed;
+  z-index: 9995;
+  min-width: 200px;
+  max-width: 260px;
+  padding: var(--s-2);
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border);
+  border-radius: 11px;
+  box-shadow: var(--overlay-shadow);
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(var(--scale-menu, 0.9));
+  transform-origin: var(--ctx-origin, top left);
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+  transition:
+    opacity var(--dur-dismiss, 160ms) var(--ease-away),
+    transform var(--dur-dismiss, 160ms) var(--ease-away),
+    visibility 0s linear var(--dur-dismiss, 160ms);
+}
+
+.ctx-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  pointer-events: auto;
+  transition:
+    opacity var(--dur-menu, 220ms) var(--ease-soft),
+    transform var(--dur-menu, 220ms) var(--ease-soft),
+    visibility 0s linear 0s;
+}
+
+.ctx-menu.is-open .ctx-item {
+  animation: ctxFadeIn 180ms var(--ease-out) var(--ctx-d, 0ms) both;
+}
+
+@keyframes ctxFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ctx-menu__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ctx-group {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ctx-divider {
+  height: 1px;
+  margin: 4px 6px;
+  background: var(--pill-border);
+}
+
+.ctx-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  width: 100%;
+  padding: var(--s-2) var(--s-3);
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--fg);
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  text-align: left;
+  cursor: pointer;
+  box-sizing: border-box;
+  outline: none;
+  transition:
+    background-color var(--dur-press) var(--ease-color),
+    color var(--dur-press) var(--ease-color),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.ctx-item:hover,
+.ctx-item.ctx-focused {
+  background: var(--icon-bg-hover);
+  color: var(--fg-hover);
+}
+
+.ctx-item:active {
+  transform: scale(var(--scale-press, 0.97));
+}
+
+.ctx-item.ctx-active {
+  color: var(--fg-hover);
+  font-weight: 600;
+}
+
+.ctx-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+  opacity: 0.8;
+}
+
+.ctx-icon svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 1.8;
+}
+
+.ctx-icon--theme .ctx-theme-sun {
+  display: none;
+}
+
+.ctx-icon--theme .ctx-theme-moon {
+  display: block;
+}
+
+[data-theme="dark"] .ctx-icon--theme .ctx-theme-sun {
+  display: block;
+}
+
+[data-theme="dark"] .ctx-icon--theme .ctx-theme-moon {
+  display: none;
+}
+
+.ctx-label {
+  flex: 1;
+  min-width: 0;
+  line-height: 1;
+}
+
+.ctx-shortcut {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+  opacity: 0.7;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: color-mix(in oklab, var(--fg-hover) 5%, transparent);
+}
+
+.ctx-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--bg);
+  background: var(--fg-hover);
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.ctx-ext {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ctx-menu,
+  .ctx-menu.is-open {
+    transform: none !important;
+  }
+
+  .ctx-menu.is-open .ctx-item {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .ctx-item:active {
+    transform: none !important;
+  }
+}

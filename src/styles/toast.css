@@ -1,0 +1,37 @@
+/* ============================================================
+   07 · TOAST
+   Aligned with Animate UI Toast recipe & tokens
+   ============================================================ */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(var(--s-5), env(safe-area-inset-bottom, var(--s-5)));
+  z-index: 9985;
+  padding: var(--s-3) var(--s-4);
+  border-radius: 12px;
+  background: var(--toast-bg);
+  color: var(--toast-fg);
+  font: 500 13px/1 var(--font);
+  box-shadow: var(--toast-shadow);
+  opacity: 0;
+  transform: translate(-50%, 12px) scale(var(--scale-toast, 0.96));
+  pointer-events: none;
+  transition:
+    opacity var(--dur-dismiss, 160ms) var(--ease-away),
+    transform var(--dur-dismiss, 160ms) var(--ease-away);
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+  transition:
+    opacity var(--dur-fade, 200ms) var(--ease-out),
+    transform 380ms var(--spring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .toast.show {
+    transform: translate(-50%, 0) !important;
+  }
+}

@@ -1,0 +1,241 @@
+/* ============================================================
+   06 · NAV PILL
+   ============================================================ */
+.pill {
+  position: absolute;
+  top: var(--s-4);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  height: 48px;
+  max-height: 48px;
+  box-sizing: border-box;
+  gap: var(--s-1);
+  padding: var(--s-1);
+  background: var(--pill-bg);
+  border: 1px solid var(--pill-border);
+  border-radius: 16px;
+  box-shadow: var(--pill-shadow);
+  overflow: visible;
+  transition:
+    background-color var(--slow) var(--ease-out),
+    border-color var(--slow) var(--ease-out),
+    box-shadow var(--slow) var(--ease-out);
+}
+
+@supports (backdrop-filter: blur(1px)) {
+  .pill {
+    backdrop-filter: saturate(150%) blur(10px);
+    -webkit-backdrop-filter: saturate(150%) blur(10px);
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .pill {
+    background: var(--pill-bg-fallback);
+  }
+}
+
+.pill:has(.item:focus-visible) {
+  box-shadow: var(--pill-shadow),
+    0 0 0 4px color-mix(in oklab, var(--fg-hover) 6%, transparent);
+}
+
+.pill__tabs {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+/* Sliding active indicator — first child so items paint above it */
+.pill__thumb {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  max-height: 40px;
+  box-sizing: border-box;
+  border-radius: 11px;
+  background: var(--icon-bg-hover);
+  border: 1px solid color-mix(in srgb, var(--stamp) 28%, var(--pill-border));
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+  transition:
+    transform 260ms var(--spring-highlight),
+    opacity var(--dur-fade) var(--ease-out);
+}
+
+.pill__thumb.ready {
+  opacity: 1;
+}
+
+.pill.settled .item {
+  transition-delay: 0ms;
+}
+
+.item {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  max-height: 40px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border: none;
+  border-radius: 11px;
+  color: var(--fg);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity var(--dur-fade) var(--ease-out),
+    transform var(--normal) var(--ease-out),
+    color var(--dur-press) var(--ease-color),
+    background-color var(--dur-press) var(--ease-color);
+  transition-delay: calc(var(--i, 0) * 45ms);
+  cursor: pointer;
+}
+
+.item.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.item.in:active {
+  transform: scale(var(--scale-press, 0.97));
+  transition: transform var(--dur-press, 120ms) var(--ease-out);
+}
+
+.item:focus-visible {
+  outline: 2px solid var(--fg-hover);
+  outline-offset: 2px;
+}
+
+.item.is-active {
+  color: var(--fg-hover);
+}
+
+.item::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 11px;
+  background: var(--icon-bg-hover);
+  transform: scaleX(0);
+  transform-origin: var(--fill-origin, left center);
+  transition: transform var(--normal) var(--ease-out);
+  z-index: 0;
+  will-change: transform;
+}
+
+.item:hover::before,
+.item:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.item.is-active::before {
+  display: none;
+}
+
+.item svg {
+  position: relative;
+  z-index: 1;
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.6;
+  transition: transform var(--normal) var(--spring);
+}
+
+.item:hover {
+  color: var(--fg-hover);
+}
+
+.item:hover svg {
+  opacity: 1;
+}
+
+.item.pop svg {
+  animation: pop .45s var(--spring);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(.78);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+.pill:has(.item:hover) .item:not(:hover):not(:focus-visible):not(.is-active) {
+  opacity: .35;
+}
+
+.item--resume {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  margin-left: var(--s-1);
+  background: var(--icon-bg-hover);
+  border: 1px solid var(--pill-border);
+  color: var(--fg-hover);
+  border-radius: var(--r-thumb, 11px);
+}
+
+.item--resume:active {
+  transform: scale(var(--scale-press, 0.97));
+  transition: transform var(--dur-press, 120ms) var(--ease-out);
+}
+
+.item--resume svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 2;
+}
+
+.item--resume::before {
+  display: none;
+}
+
+.item--resume:hover {
+  color: var(--fg-hover);
+  background: color-mix(in srgb, var(--text) 10%, transparent);
+}
+
+.item--resume:hover svg {
+  transform: translateY(-1px);
+}
+
+.item--resume.nudge svg {
+  animation: nudge .5s var(--ease-out);
+}
+
+@keyframes nudge {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  30% {
+    transform: translateY(4px);
+  }
+
+  60% {
+    transform: translateY(-2px);
+  }
+}
+
+.pill:has(.item:hover) .item--resume:not(:hover):not(:focus-visible) {
+  opacity: .6;
+}

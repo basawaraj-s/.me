@@ -1,0 +1,109 @@
+/* ============================================================
+   01 · GREETING
+   ============================================================ */
+.greeting {
+  position: fixed;
+  inset: 0;
+  z-index: 99;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--page-bg);
+  visibility: visible;
+  transition:
+    background-color .9s var(--ease) .1s,
+    visibility 0s linear 0s;
+}
+
+body.greeting-off .greeting {
+  background-color: transparent;
+  pointer-events: none;
+  visibility: hidden;
+  transition:
+    background-color .9s var(--ease) .1s,
+    visibility 0s linear 1500ms;
+}
+
+.hellos {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 100%;
+  max-width: min(92vw, 72rem);
+  min-height: clamp(10rem, 32vh, 18rem);
+  padding: 2rem;
+  text-align: center;
+  contain: layout;
+}
+
+.hello-item,
+.nice-message {
+  grid-area: 1 / 1;
+  width: 100%;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--stamp);
+  opacity: 0;
+  transform: translate3d(0, 0.32em, 0) scale(.99);
+  filter: blur(12px);
+  will-change: opacity, transform, filter;
+  backface-visibility: hidden;
+  transition:
+    opacity .42s var(--ease),
+    transform .60s var(--ease),
+    filter .42s var(--ease);
+}
+
+.hello-item {
+  font-size: clamp(3rem, 14vw, 9.5rem);
+  white-space: nowrap;
+}
+
+.nice-message {
+  font-size: clamp(1.7rem, 8.2vw, 5.2rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.042em;
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.hello-item.visible,
+.nice-message.visible {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+}
+
+.char {
+  display: inline-block;
+  will-change: transform, opacity, filter;
+  transform-origin: 50% 50%;
+}
+
+.hellos.explode .char {
+  animation: charBurst 900ms var(--burst) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes charBurst {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  18% {
+    transform: translate3d(0, -10px, 0) rotate(0deg) scale(1.03);
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  100% {
+    transform: translate3d(var(--tx, 0), var(--ty, -220px), 0) rotate(var(--rot, 180deg)) scale(0.15);
+    opacity: 0;
+    filter: blur(7px);
+  }
+}

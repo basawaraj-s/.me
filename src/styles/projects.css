@@ -1,0 +1,551 @@
+/* ============================================================
+   PROJECTS ARCHIVE (Folder Stacks & Full-Screen Reader)
+   ============================================================ */
+
+.proj-featured-wrap,
+.proj-archive {
+  width: 100%;
+}
+
+.proj-featured-wrap {
+  margin-top: var(--s-7);
+}
+
+/* ---------- Featured Folder ---------- */
+.proj-featured {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(var(--s-4), 5vw, var(--s-8));
+  align-items: center;
+  min-height: 232px;
+  padding: var(--s-7) var(--s-6) var(--s-6);
+  transition: transform var(--dur-press, 180ms) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .proj-featured:hover {
+    transform: translateY(-2px);
+  }
+}
+
+.proj-outline {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.proj-outline path {
+  vector-effect: non-scaling-stroke;
+  stroke: var(--proj-line);
+  stroke-width: 1;
+  fill: var(--proj-paper);
+}
+
+.proj-featured .proj-tab-label {
+  position: absolute;
+  top: 9px;
+  left: 21px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--stamp-ink);
+}
+
+.proj-featured h2,
+.proj-featured h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(28px, 4.4vw, 44px);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--text);
+  margin: 0;
+}
+
+.proj-feature-copy {
+  font-size: 15px;
+  line-height: 1.6;
+  max-width: 38ch;
+  color: var(--card-impact);
+  margin: 0 0 var(--s-3);
+}
+
+.proj-plain-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  padding: 10px 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+}
+
+.proj-plain-link:hover {
+  color: var(--stamp-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.proj-plain-link:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 4px;
+}
+
+/* ---------- Archive Folder Grid ---------- */
+.proj-archive {
+  margin-top: var(--s-8);
+}
+
+.proj-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s-6) var(--s-5);
+}
+
+.proj-case {
+  min-width: 0;
+}
+
+.proj-stack {
+  height: 300px;
+  position: relative;
+  isolation: isolate;
+}
+
+.proj-shell,
+.proj-sleeve {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 45px;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.proj-shell {
+  z-index: 0;
+}
+
+.proj-shell svg,
+.proj-sleeve svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.proj-sleeve {
+  z-index: 5;
+}
+
+.proj-file {
+  position: absolute;
+  left: 9%;
+  right: 9%;
+  height: 221px;
+  top: var(--y);
+  z-index: var(--layer);
+  isolation: isolate;
+  transition:
+    top 0.42s cubic-bezier(0.22, 0.72, 0.23, 1),
+    transform 0.25s ease;
+  min-width: 0;
+}
+
+.proj-file .proj-outline path {
+  fill: var(--fill);
+}
+
+.proj-file:not(.selected):hover,
+.proj-file:not(.selected):focus-within {
+  transform: translateY(-5px);
+}
+
+.proj-file-tab {
+  position: relative;
+  display: block;
+  padding: 6px 13px 9px;
+  height: 29px;
+  max-width: 50%;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--text-muted);
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.proj-file-tab::after {
+  content: '';
+  position: absolute;
+  inset: -12px 0 -3px 0;
+}
+
+.proj-file-tab:focus-visible,
+.proj-file-cover:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.proj-file.selected .proj-file-tab {
+  color: var(--stamp-ink);
+  font-weight: 500;
+}
+
+.proj-file-cover {
+  position: absolute;
+  top: 32px;
+  left: 0;
+  right: 0;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: var(--s-3) var(--s-4) var(--s-4);
+  font: inherit;
+  color: var(--text);
+  visibility: hidden;
+  opacity: 0;
+  cursor: pointer;
+  transition: opacity 0.18s;
+}
+
+.proj-file.selected .proj-file-cover {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.23s 0.07s;
+}
+
+.proj-file-cover h3 {
+  font-family: var(--font-serif);
+  font-size: clamp(23px, 3.6vw, 35px);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+  color: var(--text);
+  margin: 0 0 7px;
+}
+
+.proj-file-cover p {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--card-impact);
+  margin: 0;
+  max-width: 34ch;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.proj-case-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-1) 0;
+  font-size: 13px;
+}
+
+.proj-case-caption .proj-category {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.proj-archive-note {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: var(--s-4) 0 0;
+}
+
+.proj-source-hidden {
+  visibility: hidden !important;
+}
+
+/* Equal edges & consistent rhythm for Learning section below */
+#page-projects .cards-wrapper {
+  max-width: none;
+  margin-top: var(--s-8);
+}
+
+/* ---------- Full-Screen Reader Dialog ---------- */
+.proj-dialog {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  overflow: hidden;
+  z-index: 10000;
+}
+
+.proj-dialog::backdrop {
+  background: transparent;
+}
+
+.proj-shade {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  opacity: 0;
+  transition: opacity 0.32s;
+  pointer-events: none;
+}
+
+.proj-dialog.reveal .proj-shade {
+  opacity: 1;
+}
+
+.proj-reader-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.proj-dialog.ready .proj-reader-scroll {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.24s ease;
+}
+
+.proj-reader-shell {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: var(--s-5) clamp(16px, 5vw, 48px) var(--s-7);
+}
+
+.proj-reader-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.proj-reader-top button {
+  min-height: 44px;
+  border: 0;
+  background: none;
+  padding: var(--s-2) var(--s-1);
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.proj-reader-top button:focus-visible,
+.proj-reader-nav button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.proj-reader-top button:disabled {
+  cursor: default;
+}
+
+.proj-reader {
+  position: relative;
+  isolation: isolate;
+  min-height: 560px;
+  padding: var(--s-4) clamp(24px, 6vw, 64px) var(--s-8);
+}
+
+.proj-reader-nav {
+  display: flex;
+  gap: var(--s-5);
+  flex-wrap: wrap;
+  min-height: 44px;
+  padding-top: var(--s-5);
+}
+
+.proj-reader-nav button {
+  min-height: 44px;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: none;
+  padding: var(--s-2) 0;
+  font: inherit;
+  font-size: 13px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.proj-reader-nav button[aria-selected="true"] {
+  border-color: var(--stamp);
+  color: var(--text);
+}
+
+.proj-reading-content {
+  padding-top: var(--s-7);
+  max-width: 650px;
+}
+
+.proj-reading-content h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(38px, 7vw, 70px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  font-weight: 400;
+  color: var(--text);
+  margin: 0 0 var(--s-5);
+}
+
+.proj-lead {
+  font-size: clamp(17px, 2.4vw, 23px);
+  line-height: 1.5;
+  letter-spacing: -0.025em;
+  max-width: 37ch;
+  color: var(--text);
+  margin: 0 0 var(--s-6);
+}
+
+.proj-reading-content hr {
+  border: 0;
+  border-top: 1px solid var(--proj-line);
+  margin: var(--s-5) 0;
+}
+
+.proj-reading-content h2 {
+  font-weight: 500;
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 0 0 var(--s-3);
+}
+
+.proj-reading-content .proj-body-copy {
+  font-size: 16px;
+  line-height: 1.75;
+  max-width: 60ch;
+  color: var(--card-impact);
+  margin: 0;
+}
+
+.proj-reading-content .proj-tech {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ---------- Flying Extraction Card ---------- */
+.proj-flight {
+  position: fixed;
+  pointer-events: none;
+  z-index: 10;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.proj-flight .proj-flight-copy {
+  padding: 12px 16px;
+  color: var(--text);
+  transition: opacity 0.18s;
+}
+
+.proj-flight-copy small {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.proj-flight-copy strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 30px;
+  letter-spacing: -0.03em;
+  margin-top: 35px;
+}
+
+.proj-flight.fading .proj-flight-copy {
+  opacity: 0;
+}
+
+.proj-flight .proj-outline path {
+  fill: var(--proj-paper);
+}
+
+@media (max-width: 680px) {
+  .proj-featured-wrap {
+    margin-top: var(--s-6);
+  }
+
+  .proj-featured {
+    grid-template-columns: 1fr;
+    gap: var(--s-4);
+    padding: var(--s-7) var(--s-4) var(--s-5);
+    min-height: 220px;
+  }
+
+  .proj-archive,
+  #page-projects .cards-wrapper {
+    margin-top: var(--s-7);
+  }
+
+  .proj-grid {
+    grid-template-columns: 1fr;
+    gap: var(--s-5);
+  }
+
+  .proj-stack {
+    height: 290px;
+  }
+
+  .proj-file-cover h3 {
+    font-size: 28px;
+  }
+
+  .proj-reader-shell {
+    padding-top: var(--s-4);
+  }
+
+  .proj-reader {
+    min-height: 520px;
+    padding-bottom: var(--s-6);
+  }
+
+  .proj-reader-nav {
+    gap: var(--s-4);
+  }
+
+  .proj-reading-content {
+    padding-top: var(--s-6);
+  }
+
+  .proj-reading-content .proj-body-copy {
+    font-size: 14.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .proj-file,
+  .proj-file-cover,
+  .proj-shade,
+  .proj-reader-scroll,
+  .proj-flight .proj-flight-copy {
+    transition: none !important;
+  }
+}

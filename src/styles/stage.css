@@ -1,0 +1,54 @@
+/* ============================================================
+   02 · STAGE & 09 · FOOTER
+   ============================================================ */
+.stage {
+  position: fixed;
+  inset: var(--stage-inset, 0px);
+  width: auto;
+  height: auto;
+  background: var(--page-bg);
+  border-radius: var(--stage-radius, 0px);
+  border: none;
+  box-shadow: none;
+  isolation: isolate;
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.02);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease),
+    visibility 0s linear 0.9s;
+}
+
+.stage::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(85% 55% at 50% 0%, color-mix(in srgb, var(--beige) 26%, transparent), transparent 72%);
+}
+
+[data-theme="dark"] .stage::before {
+  background: radial-gradient(85% 55% at 50% 0%, color-mix(in srgb, var(--charcoal) 45%, transparent), transparent 72%);
+}
+
+body.reveal .stage {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+  transition:
+    opacity 0.9s var(--ease) .1s,
+    transform 0.9s var(--ease) .1s;
+}
+
+.glitch-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+  display: block;
+}

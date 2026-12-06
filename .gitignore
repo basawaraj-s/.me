@@ -1,1 +1,14 @@
-/CNAME
+node_modules/
+dist/
+dist-ssr/
+*.local
+.DS_Store
+Thumbs.db
+_backup/
+.vite/
+.agents/
+skills-lock.json
+_preserved/
+
+
+ 
