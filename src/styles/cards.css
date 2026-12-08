@@ -5,7 +5,6 @@
 .cards-wrapper {
   width: 100%;
   max-width: none;
-  margin-top: var(--s-6);
 }
 
 /* ---------- List ---------- */
@@ -86,7 +85,6 @@
   font-weight: 500;
   letter-spacing: -0.02em;
   user-select: none;
-  margin-top: 2px;
 }
 
 .logo.e {
@@ -97,6 +95,9 @@
 
 .content {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
 }
 
 .top {
@@ -104,6 +105,7 @@
   align-items: baseline;
   justify-content: space-between;
   gap: var(--s-3);
+  margin-bottom: var(--s-1);
 }
 
 .role {
@@ -130,7 +132,7 @@
   font-weight: 500;
   color: var(--card-meta);
   line-height: 1.45;
-  margin: var(--s-2) 0 0;
+  margin: 0;
 }
 
 .meta {
@@ -138,7 +140,7 @@
   font-weight: 400;
   color: var(--card-meta);
   line-height: 1.45;
-  margin: var(--s-1) 0 0;
+  margin: 0;
 }
 
 /* ---------- Expandable scope ---------- */
@@ -152,7 +154,8 @@
   font-weight: 400;
   color: var(--card-impact);
   line-height: 1.55;
-  margin: var(--s-3) 0 0;
+  margin: 0;
+  padding-top: var(--s-2);
   opacity: 0;
   transform: translateY(-4px);
 }

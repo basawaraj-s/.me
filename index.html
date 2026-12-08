@@ -7,8 +7,8 @@
     <meta name="color-scheme" content="light dark">
     <meta name="description" content="Basawaraj — AI/ML engineer specializing in applied machine learning, neural architectures, data pipelines, and developer tooling.">
     <meta name="author" content="Basawaraj">
-    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fffafa">
-    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#16161a">
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#09090b">
     <meta property="og:title" content="Basawaraj — AI/ML Engineer">
     <meta property="og:description" content="AI/ML engineer building applied machine learning models, data pipelines, and intelligent systems.">
     <meta property="og:type" content="website">
@@ -19,16 +19,16 @@
     <meta name="twitter:image" content="/photo.webp">
     <title>Basawaraj — AI/ML Engineer</title>
 
-    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%2318181b'/><circle cx='50' cy='50' r='38' fill='%23fffafa'/><circle cx='50' cy='50' r='24' fill='%23ff1205'/></svg>">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%23121212'/><circle cx='50' cy='50' r='38' fill='%23ffffff'/><circle cx='50' cy='50' r='24' fill='%23ff1205'/></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preload" as="image" href="/photo.webp" fetchpriority="high">
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&family=JetBrains+Mono:wght@400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Inter:opsz,wght@14..32,300..900&family=JetBrains+Mono:wght@400;500&family=Sofia+Sans+Condensed:wght@400;500&display=swap"
         rel="stylesheet" media="print" onload="this.media='all'">
     <noscript>
         <link
-            href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..900&family=JetBrains+Mono:wght@400;500&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Caveat:wght@400&family=Inter:opsz,wght@14..32,300..900&family=JetBrains+Mono:wght@400;500&family=Sofia+Sans+Condensed:wght@400;500&display=swap"
             rel="stylesheet">
     </noscript>
 
@@ -71,10 +71,6 @@
                 opacity: 1 !important;
             }
 
-            .item {
-                opacity: 1 !important;
-                transform: none !important;
-            }
             .theme-slider {
                 opacity: 1 !important;
                 visibility: visible !important;
@@ -131,31 +127,35 @@
     <div class="stage" id="stage">
         <canvas id="glitchCanvas" class="glitch-bg" aria-hidden="true"></canvas>
 
-        <!-- FLOATING NAVIGATION PILL -->
-        <nav class="pill" id="pill" aria-label="Primary navigation">
-            <div class="pill__tabs" role="tablist" aria-label="Sections">
-                <span class="pill__thumb" id="pillThumb" aria-hidden="true"></span>
+        <!-- BOTTOM-LEFT LIQUID DOCK NAVBAR -->
+        <nav class="ldock" id="ldock" data-open="false" style="--ld-index: 0" aria-label="Portfolio navigation">
+            <button type="button" class="ld-trigger" id="ldTrigger" aria-expanded="false" aria-controls="ldRail"
+                aria-label="Open navigation — Me">
+                <i data-lucide="user"></i>
+            </button>
 
-                <button class="item is-active" style="--i:0" data-page="me" aria-label="Me section"
-                    role="tab" aria-selected="true" id="tab-me" aria-controls="page-me">
-                    <i data-lucide="user"></i>
-                </button>
-                <button class="item" style="--i:1" data-page="projects"
-                    aria-label="Projects section" role="tab" aria-selected="false" id="tab-projects"
-                    aria-controls="page-projects">
-                    <i data-lucide="folder"></i>
-                </button>
-                <button class="item" style="--i:2" data-page="experience"
-                    aria-label="Experience section" role="tab" aria-selected="false" id="tab-experience"
-                    aria-controls="page-experience">
-                    <i data-lucide="briefcase"></i>
+            <div id="ldRail" class="ld-rail" inert aria-hidden="true">
+                <div class="ld-tabs" role="tablist" aria-label="Sections">
+                    <span class="ld-thumb" aria-hidden="true"></span>
+                    <button type="button" class="ld-item" style="--ld-i:0" data-page="me" id="tab-me"
+                        role="tab" aria-selected="true" aria-controls="page-me" aria-current="page" aria-label="Me" title="Me">
+                        <i data-lucide="user"></i>
+                    </button>
+                    <button type="button" class="ld-item" style="--ld-i:1" data-page="projects" id="tab-projects"
+                        role="tab" aria-selected="false" aria-controls="page-projects" aria-label="Projects" title="Projects">
+                        <i data-lucide="folder"></i>
+                    </button>
+                    <button type="button" class="ld-item" style="--ld-i:2" data-page="experience" id="tab-experience"
+                        role="tab" aria-selected="false" aria-controls="page-experience" aria-label="Experience" title="Experience">
+                        <i data-lucide="briefcase"></i>
+                    </button>
+                </div>
+
+                <button type="button" class="ld-item ld-resume" id="resumeBtn" style="--ld-i:3"
+                    aria-label="Download resume (coming soon)" title="Resume · soon">
+                    <i data-lucide="download"></i>
                 </button>
             </div>
-
-            <button class="item item--resume" id="resumeBtn" type="button" style="--i:3"
-                aria-label="Download resume (coming soon)">
-                <i data-lucide="download"></i>
-            </button>
         </nav>
 
         <div class="page" id="page" tabindex="-1">
@@ -163,32 +163,26 @@
 
                 <!-- SECTION: ME -->
                 <section id="page-me" class="page-section is-active" data-page="me" role="tabpanel" aria-labelledby="tab-me">
-                    <div class="me-hero">
-                        <div class="quality-band">
-                            <h1 class="quality-band-name">Basawaraj</h1>
-                            <div class="quality-quote-wrap">
-                                <p class="quality-band-quote">Be a yardstick of quality</p>
-                                <svg class="pencil-underline" viewBox="0 0 220 14" fill="none" aria-hidden="true">
-                                    <path d="M3 10.5C48 4.2 128 2.8 217 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-                                    <path d="M18 12.2C76 7.5 144 6.8 202 10.4" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.55" />
-                                </svg>
+                    <div class="me-top" data-enter>
+                        <div class="me-brand">
+                            <span class="me-im">I’m</span>
+                            <h1 class="sr-only">Basawaraj</h1>
+                            <div class="me-wordmark-wrap">
+                                <img src="./illustration.png" alt="" class="me-illustration" width="121" height="120">
+                                <img src="./basawaraj-wordmark.svg" alt="Basawaraj" class="me-wordmark" width="566" height="213">
                             </div>
                         </div>
 
-                        <div class="quality-avatar">
-                            <div class="avatar" id="avatar" role="img"
-                                aria-label="Portrait of Basawaraj. Hover or focus to reveal." tabindex="0">
-                                <div class="disc"><canvas id="art"></canvas></div>
-                            </div>
-                            <p class="note" id="note" hidden></p>
-                        </div>
+                        <p class="me-bio">
+                            An AI/ML Engineer Specialization In Machine Learning, Data Analysis, And Algorithms.
+                            <br>
+                            I Enjoy Solving Tough Problems And Working With Teams, Taking Full Ownership Of My Work While Always Learning More.
+                        </p>
                     </div>
 
-                    <p class="quality-bio">
-                        I'm an AI/ML engineer in my final year of engineering — the kind of person who can't
-                        leave a problem alone. I'd rather take something apart to understand it than use it as
-                        a black box.
-                    </p>
+                    <div class="me-bottom" data-enter>
+                        <img src="./portrait-sketch.png" alt="Illustrated portrait of Basawaraj" class="me-portrait" width="420" height="400">
+                    </div>
                 </section>
 
                 <!-- SECTION: PROJECTS -->

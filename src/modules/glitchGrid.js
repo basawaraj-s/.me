@@ -24,7 +24,17 @@ export function initGlitchGrid() {
   let height = 0;
   let dpr = 1;
   let rafId = null;
+  let accentRgb = '255, 18, 5';
   const activeCells = [];
+
+  function readAccentRgb() {
+    const val = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim();
+    if (val) {
+      accentRgb = val;
+    } else {
+      accentRgb = document.documentElement.dataset.theme === 'dark' ? '255, 77, 66' : '255, 18, 5';
+    }
+  }
 
   function resize() {
     width = window.innerWidth;
@@ -69,9 +79,6 @@ export function initGlitchGrid() {
     rafId = null;
     ctx.clearRect(0, 0, width, height);
 
-    const isDark = document.documentElement.dataset.theme === 'dark';
-    const rgb = isDark ? '196, 167, 242' : '91, 40, 150';
-
     for (let i = activeCells.length - 1; i >= 0; i--) {
       const cell = activeCells[i];
       cell.life -= decayRate;
@@ -82,7 +89,7 @@ export function initGlitchGrid() {
       }
 
       if (Math.random() > 0.15) {
-        ctx.fillStyle = `rgba(${rgb}, ${(cell.life * maxAlpha).toFixed(3)})`;
+        ctx.fillStyle = `rgba(${accentRgb}, ${(cell.life * maxAlpha).toFixed(3)})`;
         const numLines = Math.floor(Math.random() * 2) + 2;
         const cellX = cell.col * cellSize;
         const cellY = cell.row * cellSize;
@@ -102,9 +109,17 @@ export function initGlitchGrid() {
     }
   }
 
+  readAccentRgb();
   resize();
   window.addEventListener('resize', resize, { passive: true });
   window.addEventListener('pointermove', onPointerMove, { passive: true });
+  if (typeof MutationObserver !== 'undefined') {
+    const themeObserver = new MutationObserver(readAccentRgb);
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+  }
   document.addEventListener('visibilitychange', () => {
     if (document.hidden && rafId) {
       cancelAnimationFrame(rafId);

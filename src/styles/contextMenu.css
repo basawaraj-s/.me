@@ -74,7 +74,7 @@
 
 .ctx-divider {
   height: 1px;
-  margin: 4px 6px;
+  margin: var(--s-1) var(--s-2);
   background: var(--pill-border);
 }
 
@@ -166,8 +166,8 @@
   font-size: 11px;
   color: var(--text-muted);
   opacity: 0.7;
-  padding: 2px 5px;
-  border-radius: 4px;
+  padding: var(--s-1) var(--s-2);
+  border-radius: var(--s-1);
   background: color-mix(in oklab, var(--fg-hover) 5%, transparent);
 }
 
@@ -178,7 +178,7 @@
   text-transform: uppercase;
   color: var(--bg);
   background: var(--fg-hover);
-  padding: 2px 6px;
+  padding: var(--s-1) var(--s-2);
   border-radius: 999px;
   font-weight: 600;
 }

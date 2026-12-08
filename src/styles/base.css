@@ -28,7 +28,6 @@ body {
 }
 
 .avatar,
-.pill,
 .greeting {
   user-select: none;
   -webkit-user-select: none;

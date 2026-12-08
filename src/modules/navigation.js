@@ -19,11 +19,11 @@ export function initNavigation(options = {}) {
   const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const BASE_TITLE = document.title;
 
-  const pill = document.getElementById('pill');
-  const thumb = document.getElementById('pillThumb');
+  const dock = document.getElementById('ldock');
+  const trigger = document.getElementById('ldTrigger');
+  const rail = document.getElementById('ldRail');
   const pageEl = document.getElementById('page');
-  const items = pill ? pill.querySelectorAll('.item') : [];
-  const navItems = pill ? Array.from(pill.querySelectorAll('.item[data-page]')) : [];
+  const navItems = dock ? Array.from(dock.querySelectorAll('.ld-item[data-page]')) : [];
   const resumeBtn = document.getElementById('resumeBtn');
 
   const PAGES = ['me', 'projects', 'experience'];
@@ -31,60 +31,23 @@ export function initNavigation(options = {}) {
   let currentPage = null;
   let targetId = null;
   let flow = null;
+  let dockHover = false;
+  let dockKeyboard = false;
   const animate = !REDUCED;
 
-  // Staggered intro for nav items
-  function intro() {
-    requestAnimationFrame(() => requestAnimationFrame(() => {
-      items.forEach(t => t.classList.add('in'));
-      setTimeout(() => pill && pill.classList.add('settled'), 700);
-    }));
-  }
-
-  items.forEach(item => {
-    item.addEventListener('pointerenter', (e) => {
-      const r = item.getBoundingClientRect();
-      const fromLeft = e.clientX < r.left + r.width / 2;
-      item.style.setProperty('--fill-origin', fromLeft ? 'left center' : 'right center');
-    });
-  });
-
-  let activeNav = null;
-  /**
-   * Aligns the selection indicator with a navigation button.
-   *
-   * @param {HTMLElement | null} item - Currently selected navigation item.
-   * @param {boolean} withTransition - Whether to animate the movement.
-   */
-  function moveThumb(item, withTransition) {
-    if (!item || !thumb) return;
-    const place = () => {
-      thumb.style.width = item.offsetWidth + 'px';
-      thumb.style.height = item.offsetHeight + 'px';
-      thumb.style.top = item.offsetTop + 'px';
-      thumb.style.transform = 'translateX(' + item.offsetLeft + 'px)';
-    };
-    if (withTransition) {
-      place();
-    } else {
-      thumb.style.transition = 'none';
-      place();
-      void thumb.offsetWidth;
-      thumb.style.transition = '';
+  function setDockOpen(open, restoreFocus = false) {
+    if (!dock || !trigger || !rail) return;
+    dock.dataset.open = String(open);
+    trigger.setAttribute('aria-expanded', String(open));
+    trigger.tabIndex = open ? -1 : 0;
+    rail.inert = !open;
+    rail.setAttribute('aria-hidden', String(!open));
+    if (!open && restoreFocus) {
+      trigger.focus({ preventScroll: true });
     }
-    thumb.classList.add('ready');
   }
 
-  window.addEventListener('resize', () => moveThumb(activeNav, false));
-
-  /** @param {Element | null} el - Navigation button receiving feedback. */
-  function pop(el) {
-    if (!el || REDUCED) return;
-    el.classList.remove('pop');
-    void el.offsetWidth;
-    el.classList.add('pop');
-    el.addEventListener('animationend', () => el.classList.remove('pop'), { once: true });
-  }
+  function intro() {}
 
   const heroEls = {
     band: document.querySelector('.quality-band'),
@@ -167,7 +130,7 @@ export function initNavigation(options = {}) {
       onPageChange(PAGE_LABELS[next.dataset.page] || 'Me', 0);
     }
     if (!animate) return;
-    flow = next.id === 'page-me' ? playMe(first) : enterGeneric(next);
+    flow = (next.id === 'page-me' && heroEls.band) ? playMe(first) : enterGeneric(next);
   }
 
   /**
@@ -192,14 +155,21 @@ export function initNavigation(options = {}) {
     const dir = PAGES.indexOf(id) >= prevIdx ? 1 : -1;
     targetId = id;
 
-    navItems.forEach(i => {
-      const isCur = i.dataset.page === id;
-      i.classList.toggle('is-active', isCur);
-      i.setAttribute('aria-selected', isCur ? 'true' : 'false');
+    const activeIdx = Math.max(0, PAGES.indexOf(id));
+    if (dock) {
+      dock.style.setProperty('--ld-index', String(activeIdx));
+    }
+    navItems.forEach((btn, idx) => {
+      const isCur = idx === activeIdx;
+      btn.setAttribute('aria-selected', isCur ? 'true' : 'false');
+      if (isCur) btn.setAttribute('aria-current', 'page');
+      else btn.removeAttribute('aria-current');
     });
-    activeNav = navItems.find(i => i.dataset.page === id) || null;
-    moveThumb(activeNav, !first);
-    if (!first) pop(activeNav);
+    if (trigger && navItems[activeIdx]) {
+      const icon = navItems[activeIdx].querySelector('svg');
+      if (icon) trigger.replaceChildren(icon.cloneNode(true));
+      trigger.setAttribute('aria-label', `Open navigation — ${PAGE_LABELS[id] || 'Me'}`);
+    }
 
     document.title = id === 'me'
       ? BASE_TITLE
@@ -262,10 +232,66 @@ export function initNavigation(options = {}) {
     });
   }
 
-  navItems.forEach(item => {
+  if (dock && trigger) {
+    trigger.addEventListener('click', () => {
+      setDockOpen(true);
+      const idx = Number(dock.style.getPropertyValue('--ld-index')) || 0;
+      navItems[idx]?.focus({ preventScroll: true });
+    });
+
+    dock.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'mouse' || (e.pointerType === 'pen' && e.buttons === 0)) {
+        dockHover = true;
+        setDockOpen(true);
+      }
+    });
+
+    dock.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'touch') return;
+      dockHover = false;
+      const hasFocus = dock.contains(document.activeElement);
+      if (!(dockKeyboard && hasFocus)) setDockOpen(false, hasFocus);
+    });
+
+    dock.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && dock.dataset.open === 'true') {
+        e.preventDefault();
+        setDockOpen(false, true);
+      }
+    });
+
+    document.addEventListener('pointerdown', (e) => {
+      dockKeyboard = false;
+      if (e.target instanceof Node && !dock.contains(e.target)) {
+        dockHover = false;
+        setDockOpen(false, dock.contains(document.activeElement));
+      }
+    }, true);
+
+    document.addEventListener('keydown', () => {
+      dockKeyboard = true;
+    }, true);
+  }
+
+  navItems.forEach((item, index) => {
     item.addEventListener('click', (e) => {
       e.preventDefault();
       const pageId = item.dataset.page;
+      if (pageId) setPage(pageId, true);
+      if (!dockHover && !dockKeyboard) setDockOpen(false, true);
+    });
+
+    item.addEventListener('keydown', (e) => {
+      let nextIdx = -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') nextIdx = (index + 1) % navItems.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') nextIdx = (index + navItems.length - 1) % navItems.length;
+      else if (e.key === 'Home') nextIdx = 0;
+      else if (e.key === 'End') nextIdx = navItems.length - 1;
+      if (nextIdx === -1) return;
+      e.preventDefault();
+      e.stopPropagation();
+      navItems[nextIdx]?.focus({ preventScroll: true });
+      const pageId = navItems[nextIdx]?.dataset.page;
       if (pageId) setPage(pageId, true);
     });
   });

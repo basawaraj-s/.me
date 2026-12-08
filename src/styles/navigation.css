@@ -1,241 +1,184 @@
 /* ============================================================
-   06 · NAV PILL
+   06 · LIQUID DOCK NAVBAR (Bottom-left, 4px spacing scale)
    ============================================================ */
-.pill {
-  position: absolute;
-  top: var(--s-4);
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 100;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
+.ldock {
+  --ld-bg: #ffffff;
+  --ld-surface: rgba(255, 255, 255, .88);
+  --ld-line: rgba(0, 0, 0, .08);
+  --ld-fg: #666666;
+  --ld-ink: #18181b;
+  --ld-fill: rgba(0, 0, 0, .06);
+  --ld-shadow: 0 0 0 1px var(--ld-line), 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px -8px rgba(0, 0, 0, .14);
+  --ld-spring: cubic-bezier(.22, 1.25, .36, 1);
+  --ld-ease: cubic-bezier(.22, 1, .36, 1);
+
+  color-scheme: light;
+  position: fixed;
+  left: max(var(--page-gutter), calc((100vw - var(--page-max)) / 2));
+  bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+  width: 48px;
   height: 48px;
-  max-height: 48px;
-  box-sizing: border-box;
-  gap: var(--s-1);
-  padding: var(--s-1);
-  background: var(--pill-bg);
-  border: 1px solid var(--pill-border);
-  border-radius: var(--r-pill);
-  box-shadow: var(--pill-shadow);
-  overflow: visible;
+  padding: 4px;
+  border: 0;
+  border-radius: 24px;
+  background: var(--ld-surface);
+  box-shadow: var(--ld-shadow);
+  overflow: hidden;
+  z-index: 100;
+  backdrop-filter: blur(16px) saturate(130%);
+  -webkit-backdrop-filter: blur(16px) saturate(130%);
   transition:
-    background-color var(--slow) var(--ease-out),
-    border-color var(--slow) var(--ease-out),
-    box-shadow var(--slow) var(--ease-out);
+    width 480ms var(--ld-spring),
+    border-radius 480ms var(--ld-spring),
+    background-color 280ms var(--ld-ease);
+  isolation: isolate;
+  font: 14px/1.5 var(--font);
 }
 
-@supports (backdrop-filter: blur(1px)) {
-  .pill {
-    backdrop-filter: saturate(150%) blur(10px);
-    -webkit-backdrop-filter: saturate(150%) blur(10px);
-  }
+[data-theme="dark"] .ldock {
+  color-scheme: dark;
+  --ld-bg: #101012;
+  --ld-surface: rgba(28, 28, 30, .9);
+  --ld-line: rgba(255, 255, 255, .10);
+  --ld-fg: #a1a1aa;
+  --ld-ink: #ffffff;
+  --ld-fill: rgba(255, 255, 255, .09);
+  --ld-shadow: 0 0 0 1px var(--ld-line), 0 1px 2px rgba(0, 0, 0, .35), 0 8px 24px -8px rgba(0, 0, 0, .55);
 }
 
-@supports not (backdrop-filter: blur(1px)) {
-  .pill {
-    background: var(--pill-bg-fallback);
-  }
-}
-
-.pill:has(.item:focus-visible) {
-  box-shadow: var(--pill-shadow),
-    0 0 0 4px color-mix(in oklab, var(--fg-hover) 6%, transparent);
-}
-
-.pill__tabs {
-  position: relative;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: var(--s-1);
-}
-
-/* Sliding active indicator — first child so items paint above it */
-.pill__thumb {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 40px;
-  height: 40px;
-  max-height: 40px;
+.ldock,
+.ldock * {
   box-sizing: border-box;
-  border-radius: var(--r-thumb);
-  background: var(--icon-bg-hover);
-  border: 1px solid color-mix(in srgb, var(--stamp) 30%, var(--pill-border));
-  opacity: 0;
-  pointer-events: none;
-  will-change: transform;
-  transition:
-    transform 260ms var(--spring-highlight),
-    opacity var(--dur-fade) var(--ease-out);
 }
 
-.pill__thumb.ready {
-  opacity: 1;
+.ldock[data-open="true"] {
+  width: 180px;
+  border-radius: 16px;
 }
 
-.pill.settled .item {
-  transition-delay: 0ms;
-}
-
-.item {
-  position: relative;
-  width: 40px;
-  height: 40px;
-  max-height: 40px;
-  flex-shrink: 0;
-  box-sizing: border-box;
+.ldock button {
   display: grid;
   place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border: 0;
+  border-radius: 12px;
   background: transparent;
-  border: none;
-  border-radius: var(--r-thumb);
-  color: var(--fg);
-  overflow: hidden;
-  opacity: 0;
-  transform: translateY(6px);
-  transition:
-    opacity var(--dur-fade) var(--ease-out),
-    transform var(--normal) var(--ease-out),
-    color var(--dur-press) var(--ease-color),
-    background-color var(--dur-press) var(--ease-color);
-  transition-delay: calc(var(--i, 0) * 45ms);
+  color: var(--ld-fg);
   cursor: pointer;
-}
-
-.item.in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.item.in:active {
-  transform: scale(var(--scale-press, 0.97));
-  transition: transform var(--dur-press, 120ms) var(--ease-out);
-}
-
-.item:focus-visible {
-  outline: 2px solid var(--stamp);
-  outline-offset: 2px;
-}
-
-.item.is-active {
-  color: var(--stamp-ink);
-}
-
-.item::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: var(--r-thumb);
-  background: var(--icon-bg-hover);
-  transform: scaleX(0);
-  transform-origin: var(--fill-origin, left center);
-  transition: transform var(--normal) var(--ease-out);
-  z-index: 0;
-  will-change: transform;
-}
-
-.item:hover::before,
-.item:focus-visible::before {
-  transform: scaleX(1);
-}
-
-.item.is-active::before {
-  display: none;
-}
-
-.item svg {
   position: relative;
-  z-index: 1;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ldock svg {
   width: 18px;
   height: 18px;
-  stroke-width: 1.6;
-  transition: transform var(--normal) var(--spring);
+  stroke-width: 1.65;
+  transition: transform 300ms var(--ld-spring);
 }
 
-.item:hover {
-  color: var(--fg-hover);
+.ldock button:hover svg {
+  transform: translateY(-1px) scale(1.06);
 }
 
-.item:hover svg {
+.ldock button:active svg {
+  transform: scale(.9);
+}
+
+.ldock button:focus-visible {
+  outline: 2px solid var(--stamp);
+  outline-offset: -2px;
+}
+
+.ldock .ld-trigger {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  color: var(--ld-ink);
+  z-index: 3;
+  transition: opacity 130ms ease, transform 300ms var(--ld-ease);
+}
+
+.ldock[data-open="true"] .ld-trigger {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(.8);
+}
+
+.ldock .ld-rail {
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: 172px;
+  pointer-events: none;
+}
+
+.ldock[data-open="true"] .ld-rail {
+  pointer-events: auto;
+}
+
+.ldock .ld-tabs {
+  position: relative;
+  display: flex;
+  gap: 4px;
+}
+
+.ldock .ld-thumb {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40px;
+  border-radius: 12px;
+  background: var(--ld-fill);
+  transform: translateX(calc(var(--ld-index, 0) * 44px));
+  transition: transform 380ms var(--ld-spring), opacity 180ms ease;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ldock[data-open="true"] .ld-thumb {
   opacity: 1;
 }
 
-.item.pop svg {
-  animation: pop .45s var(--spring);
+.ldock .ld-item {
+  opacity: 0;
+  transform: translateX(-8px) scale(.8);
+  filter: blur(3px);
+  transition: opacity 150ms ease, transform 420ms var(--ld-spring), filter 220ms ease, color 180ms ease;
 }
 
-@keyframes pop {
-  0% {
-    transform: scale(.78);
+.ldock[data-open="true"] .ld-item {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition-delay: calc(var(--ld-i) * 28ms);
+}
+
+.ldock .ld-item[aria-current="page"],
+.ldock .ld-item:hover {
+  color: var(--ld-ink);
+}
+
+.ldock .ld-item:hover:not([aria-current="page"]) {
+  background: var(--ld-fill);
+}
+
+.ldock .ld-resume,
+.ldock .ld-resume:hover {
+  background: var(--ld-ink);
+  color: var(--ld-bg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ldock,
+  .ldock *,
+  .ldock *::before,
+  .ldock *::after {
+    transition: none !important;
+    animation: none !important;
   }
-
-  100% {
-    transform: scale(1);
-  }
-}
-
-.pill:has(.item:hover) .item:not(:hover):not(:focus-visible):not(.is-active) {
-  opacity: .35;
-}
-
-.item--resume {
-  width: 40px;
-  height: 40px;
-  display: grid;
-  place-items: center;
-  margin-left: var(--s-1);
-  background: var(--icon-bg-hover);
-  border: 1px solid var(--pill-border);
-  color: var(--fg-hover);
-  border-radius: var(--r-thumb, 11px);
-}
-
-.item--resume:active {
-  transform: scale(var(--scale-press, 0.97));
-  transition: transform var(--dur-press, 120ms) var(--ease-out);
-}
-
-.item--resume svg {
-  width: 17px;
-  height: 17px;
-  stroke-width: 2;
-}
-
-.item--resume::before {
-  display: none;
-}
-
-.item--resume:hover {
-  color: var(--fg-hover);
-  background: color-mix(in srgb, var(--text) 10%, transparent);
-}
-
-.item--resume:hover svg {
-  transform: translateY(-1px);
-}
-
-.item--resume.nudge svg {
-  animation: nudge .5s var(--ease-out);
-}
-
-@keyframes nudge {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  30% {
-    transform: translateY(4px);
-  }
-
-  60% {
-    transform: translateY(-2px);
-  }
-}
-
-.pill:has(.item:hover) .item--resume:not(:hover):not(:focus-visible) {
-  opacity: .6;
 }
