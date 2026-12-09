@@ -92,6 +92,13 @@ body.reveal .theme-slider {
 
 .theme-split-layer * {
   pointer-events: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+
+/* Invert monochrome TechText canvas pixels so the cloned theme preview keeps contrast during wipes. */
+.theme-split-layer #split-clone-techTextCanvas {
+  filter: invert(1);
 }
 
 .theme-split-layer .stage {

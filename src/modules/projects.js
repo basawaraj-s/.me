@@ -442,12 +442,37 @@ export function initProjects() {
     busy = false;
   }
 
+  function forceCloseDialog() {
+    if (!dialog.open && !current) return;
+    animation?.cancel();
+    animation = null;
+    source?.classList.remove('proj-source-hidden');
+    disposeFlight();
+    dialog.classList.remove('ready', 'reveal');
+    scroll.inert = true;
+    if (dialog.open) dialog.close();
+    current = null;
+    source = null;
+    returnFocus = null;
+    closeBtn.disabled = false;
+    busy = false;
+  }
+
   async function closeProject() {
     if (busy || !current) return;
     busy = true;
     closeBtn.disabled = true;
+    const targetRect = source?.getBoundingClientRect?.();
+    if (!source || !targetRect || (targetRect.width === 0 && targetRect.height === 0)) {
+      const focus = returnFocus;
+      forceCloseDialog();
+      if (focus && typeof focus.focus === 'function' && focus.isConnected && focus.getBoundingClientRect?.().width > 0) {
+        focus.focus({ preventScroll: true });
+      }
+      return;
+    }
     const from = box(reader.getBoundingClientRect());
-    const target = box(source.getBoundingClientRect());
+    const target = box(targetRect);
     flight = makeFlight(from, current, previousSection);
     flight.classList.add('fading');
     scroll.inert = true;
@@ -539,6 +564,7 @@ export function initProjects() {
     e.preventDefault();
     closeProject();
   });
+  document.addEventListener('portfolio:closedialog', forceCloseDialog);
 
   return {
     openFeatured: () => openProject(FEATURED_PROJECT, 0, featuredEl, featuredOpenBtn || featuredEl),

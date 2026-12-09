@@ -118,7 +118,7 @@ export function initContextMenu({ onNavigate, onToggleTheme, onResume } = {}) {
     ctxMenu.focus();
   }
 
-  function close() {
+  function close(restoreFocus = true) {
     if (!isOpen) return;
     isOpen = false;
     focusIdx = -1;
@@ -131,7 +131,7 @@ export function initContextMenu({ onNavigate, onToggleTheme, onResume } = {}) {
       backdrop = null;
     }
 
-    if (lastActiveElement && typeof lastActiveElement.focus === 'function' && document.body.contains(lastActiveElement)) {
+    if (restoreFocus && lastActiveElement && typeof lastActiveElement.focus === 'function' && document.body.contains(lastActiveElement)) {
       lastActiveElement.focus();
     }
     lastActiveElement = null;
@@ -215,10 +215,14 @@ export function initContextMenu({ onNavigate, onToggleTheme, onResume } = {}) {
       if (pageId && onNavigate) {
         onNavigate(pageId);
       } else if (pageId) {
-        const navBtn = document.querySelector('.pill .item[data-page="' + pageId + '"]');
+        const navBtn = document.querySelector('#ldock .ld-item[data-page="' + pageId + '"]');
         if (navBtn) navBtn.click();
       }
-      close();
+      const inHiddenPage = lastActiveElement && typeof lastActiveElement.closest === 'function' && lastActiveElement.closest('.page-section');
+      close(!inHiddenPage);
+      if (inHiddenPage) {
+        document.getElementById('page')?.focus({ preventScroll: true });
+      }
     } else if (action === 'theme') {
       if (onToggleTheme) {
         onToggleTheme();
@@ -226,7 +230,6 @@ export function initContextMenu({ onNavigate, onToggleTheme, onResume } = {}) {
         const themeHandle = document.getElementById('themeHandle');
         if (themeHandle) themeHandle.click();
       }
-      setTimeout(updateThemeLabel, 50);
       close();
     } else if (action === 'resume') {
       if (onResume) {
@@ -257,6 +260,14 @@ export function initContextMenu({ onNavigate, onToggleTheme, onResume } = {}) {
     cachedMenuH = 0;
     if (isOpen) close();
   }, { passive: true });
+  document.addEventListener('themechange', updateThemeLabel);
+  if (typeof MutationObserver !== 'undefined' && document.documentElement) {
+    new MutationObserver(updateThemeLabel).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+  }
+
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && isOpen) {
       e.preventDefault();

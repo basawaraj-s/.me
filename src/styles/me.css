@@ -15,32 +15,33 @@
 .me-top {
   display: grid;
   grid-template-columns: minmax(0, 565.61fr) minmax(0, 547fr);
-  align-items: start;
-  gap: clamp(28px, 3.36vw, 48px);
+  align-items: center;
+  gap: var(--s-1) clamp(28px, 3.36vw, 48px);
   width: 100%;
 }
 
 .me-brand {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--s-1);
-  min-width: 0;
+  display: contents;
 }
 
 .me-im {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
   font-family: "Caveat", cursive;
   font-size: clamp(28px, 2.78vw, 40px);
   font-weight: 400;
   line-height: 1.25;
   letter-spacing: 0;
-  color: #e52b1f;
+  color: var(--stamp-ink);
   margin: 0;
   user-select: none;
   -webkit-user-select: none;
 }
 
 .me-wordmark-wrap {
+  grid-column: 1;
+  grid-row: 2;
   position: relative;
   width: 100%;
   max-width: 565.61px;
@@ -65,11 +66,19 @@
   width: 100%;
   aspect-ratio: 565.61 / 212.41;
   height: auto;
+  color: var(--stamp-ink);
   user-select: none;
   -webkit-user-select: none;
 }
 
+[data-theme="dark"] .me-illustration {
+  filter: invert(1) hue-rotate(180deg) contrast(1.05);
+}
+
 .me-bio {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: center;
   font-family: "Sofia Sans Condensed", var(--font);
   font-size: clamp(20px, 2.22vw, 32px);
   font-weight: 400;
@@ -77,15 +86,16 @@
   letter-spacing: 0;
   color: var(--text);
   margin: 0;
-  padding-top: clamp(32px, 4.2vw, 60px);
+  padding-top: 0;
   max-width: 547px;
   text-wrap: pretty;
 }
 
 .me-bottom {
-  display: flex;
-  justify-content: flex-end;
-  align-items: flex-end;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: clamp(24px, 4vw, 64px);
   width: 100%;
 }
 
@@ -100,6 +110,7 @@
 }
 
 @media (max-width: 820px) {
+
   #page-me.is-active,
   .page-section[data-page="me"].is-active {
     min-height: auto;
@@ -111,16 +122,35 @@
     gap: var(--s-5);
   }
 
+  .me-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--s-1);
+    min-width: 0;
+  }
+
+  .me-im,
+  .me-wordmark-wrap {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
   .me-bio {
+    grid-column: auto;
+    grid-row: auto;
+    align-self: start;
     padding-top: 0;
     font-size: clamp(20px, 5vw, 24px);
   }
 
   .me-bottom {
-    justify-content: center;
+    grid-template-columns: 1fr;
+    gap: var(--s-6);
   }
 
   .me-portrait {
+    justify-self: end;
     width: clamp(200px, 56vw, 280px);
   }
 }

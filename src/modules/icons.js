@@ -9,6 +9,7 @@ import {
   Moon,
   Linkedin,
   Github,
+  Mail,
 } from 'lucide';
 
 const requiredIcons = {
@@ -21,6 +22,7 @@ const requiredIcons = {
   Moon,
   Linkedin,
   Github,
+  Mail,
 };
 
 /**

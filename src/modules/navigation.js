@@ -1,11 +1,10 @@
 import gsap from 'gsap';
 import { toast } from './toast.js';
 import { easeOut, easeAway, tokens } from './motion.js';
-import { splitText } from './textSplitter.js';
 
 /**
  * @typedef {{ onPageChange?: (label: string, direction: number) => void }} NavigationOptions
- * @typedef {{ intro: () => void, setPage: (id: string, push: boolean) => void }} NavigationController
+ * @typedef {{ setPage: (id: string, push: boolean) => void }} NavigationController
  */
 
 /**
@@ -24,6 +23,7 @@ export function initNavigation(options = {}) {
   const rail = document.getElementById('ldRail');
   const pageEl = document.getElementById('page');
   const navItems = dock ? Array.from(dock.querySelectorAll('.ld-item[data-page]')) : [];
+  const actionLinks = dock ? Array.from(dock.querySelectorAll('.ld-actions .ld-link')) : [];
   const resumeBtn = document.getElementById('resumeBtn');
 
   const PAGES = ['me', 'projects', 'experience'];
@@ -35,6 +35,19 @@ export function initNavigation(options = {}) {
   let dockKeyboard = false;
   const animate = !REDUCED;
 
+  function updateThumb() {
+    if (!dock || !navItems.length) return;
+    const activeIdx = Math.max(0, Number(dock.style.getPropertyValue('--ld-index')) || 0);
+    const activeTab = navItems[activeIdx];
+    if (activeTab) {
+      dock.style.setProperty('--ld-thumb-x', `${activeTab.offsetLeft}px`);
+      dock.style.setProperty('--ld-thumb-w', `${activeTab.offsetWidth}px`);
+    }
+    if (rail && rail.scrollWidth > 0) {
+      dock.style.setProperty('--ld-open-w', `${rail.scrollWidth + 8}px`);
+    }
+  }
+
   function setDockOpen(open, restoreFocus = false) {
     if (!dock || !trigger || !rail) return;
     dock.dataset.open = String(open);
@@ -42,57 +55,10 @@ export function initNavigation(options = {}) {
     trigger.tabIndex = open ? -1 : 0;
     rail.inert = !open;
     rail.setAttribute('aria-hidden', String(!open));
+    if (open) updateThumb();
     if (!open && restoreFocus) {
       trigger.focus({ preventScroll: true });
     }
-  }
-
-  function intro() {}
-
-  const heroEls = {
-    band: document.querySelector('.quality-band'),
-    name: document.querySelector('.quality-band-name'),
-    quote: document.querySelector('.quality-band-quote'),
-    bio: document.querySelector('.quality-bio'),
-    avatar: document.querySelector('.quality-avatar'),
-  };
-  let heroReady = false;
-
-  if (animate && heroEls.name && heroEls.quote && heroEls.bio) {
-    splitText(heroEls.name, 'chars', true);
-    splitText(heroEls.quote, 'words', true);
-    splitText(heroEls.bio, 'words', false);
-  }
-
-  /** @param {boolean} first - Whether this is the first portfolio page reveal. */
-  function playMe(first) {
-    const { band, name, quote, bio, avatar } = heroEls;
-    if (!band || !name || !quote || !bio || !avatar) return;
-    const nameU = splitText(name, 'chars', true).units;
-    const quoteU = splitText(quote, 'words', true).units;
-    const bioU = splitText(bio, 'words', false).units;
-    heroReady = false;
-    band.classList.remove('is-done');
-
-    gsap.set(band, { clipPath: 'inset(0 50% 0 50%)' });
-    gsap.set([nameU, quoteU], { yPercent: 115 });
-    gsap.set(bioU, { autoAlpha: 0, y: 14 });
-    gsap.set(avatar, { autoAlpha: 0, scale: .9 });
-
-    return gsap.timeline({
-      delay: first ? .5 : 0,
-      defaults: { ease: 'power3.out' },
-      onComplete: () => {
-        band.classList.add('is-done');
-        gsap.set(band, { clearProps: 'clipPath' });
-        heroReady = true;
-      },
-    })
-      .to(avatar, { autoAlpha: 1, scale: 1, duration: .9, ease: 'expo.out' }, 0.05)
-      .to(band, { clipPath: 'inset(0 0% 0 0%)', duration: 1, ease: 'expo.inOut' }, 0.15)
-      .to(nameU, { yPercent: 0, duration: .8, stagger: .04, ease: 'power4.out' }, 0.8)
-      .to(quoteU, { yPercent: 0, duration: .8, stagger: .06, ease: 'power4.out' }, 0.9)
-      .to(bioU, { autoAlpha: 1, y: 0, duration: .6, stagger: .018 }, 1.0);
   }
 
   /** @param {Element} section - Newly activated page section. */
@@ -124,13 +90,14 @@ export function initNavigation(options = {}) {
       if (section !== next) section.classList.remove('is-active');
     });
     next.classList.add('is-active');
+    updateThumb();
     currentPage = next;
     if (pageEl) pageEl.scrollTop = 0;
     if (onPageChange) {
       onPageChange(PAGE_LABELS[next.dataset.page] || 'Me', 0);
     }
     if (!animate) return;
-    flow = (next.id === 'page-me' && heroEls.band) ? playMe(first) : enterGeneric(next);
+    flow = enterGeneric(next);
   }
 
   /**
@@ -158,6 +125,7 @@ export function initNavigation(options = {}) {
     const activeIdx = Math.max(0, PAGES.indexOf(id));
     if (dock) {
       dock.style.setProperty('--ld-index', String(activeIdx));
+      updateThumb();
     }
     navItems.forEach((btn, idx) => {
       const isCur = idx === activeIdx;
@@ -191,6 +159,7 @@ export function initNavigation(options = {}) {
     }
 
     if (next === outgoing) {
+      updateThumb();
       flow = gsap.to(outgoing, {
         autoAlpha: 1,
         y: 0,
@@ -207,28 +176,6 @@ export function initNavigation(options = {}) {
       duration: tokens.duration.panelOut,
       ease: easeAway,
       onComplete: () => swap(next, false),
-    });
-  }
-
-  if (heroEls.name) {
-    heroEls.name.addEventListener('pointerover', (e) => {
-      if (!heroReady || !animate || !heroEls.name._split) return;
-      const u = e.target.closest('.split-unit');
-      if (!u) return;
-      const units = heroEls.name._split.units;
-      const i = units.indexOf(u);
-      if (i === -1) return;
-      const lift = [-22, -11, -5];
-      units.forEach((el, j) => {
-        const d = Math.abs(j - i);
-        if (d > 2) return;
-        gsap.fromTo(el, { yPercent: 0 },
-          {
-            yPercent: lift[d], duration: .18, delay: d * .04, ease: 'power2.out',
-            yoyo: true, repeat: 1, overwrite: 'auto',
-            onComplete: () => gsap.set(el, { yPercent: 0 }),
-          });
-      });
     });
   }
 
@@ -260,17 +207,27 @@ export function initNavigation(options = {}) {
       }
     });
 
+    dock.addEventListener('focusout', (e) => {
+      if (!dockHover && (!e.relatedTarget || !(e.relatedTarget instanceof Node) || !dock.contains(e.relatedTarget))) {
+        setDockOpen(false, false);
+      }
+    });
+
     document.addEventListener('pointerdown', (e) => {
       dockKeyboard = false;
       if (e.target instanceof Node && !dock.contains(e.target)) {
         dockHover = false;
-        setDockOpen(false, dock.contains(document.activeElement));
+        setDockOpen(false, false);
       }
     }, true);
 
     document.addEventListener('keydown', () => {
       dockKeyboard = true;
     }, true);
+
+    window.addEventListener('resize', () => {
+      updateThumb();
+    }, { passive: true });
   }
 
   navItems.forEach((item, index) => {
@@ -278,7 +235,7 @@ export function initNavigation(options = {}) {
       e.preventDefault();
       const pageId = item.dataset.page;
       if (pageId) setPage(pageId, true);
-      if (!dockHover && !dockKeyboard) setDockOpen(false, true);
+      if (!dockHover && !dockKeyboard) setDockOpen(false, false);
     });
 
     item.addEventListener('keydown', (e) => {
@@ -299,6 +256,10 @@ export function initNavigation(options = {}) {
   const syncHash = () => {
     if (!window.__portfolioReady) return;
     const hash = window.location.hash.replace('#', '') || 'me';
+    const openDialog = document.getElementById('projectDialog');
+    if (openDialog?.open && hash !== 'projects') {
+      document.dispatchEvent(new CustomEvent('portfolio:closedialog'));
+    }
     setPage(hash, false);
   };
 
@@ -309,6 +270,9 @@ export function initNavigation(options = {}) {
     if (e.metaKey || e.ctrlKey || e.altKey || e.repeat || !window.__portfolioReady) return;
     if (document.querySelector('dialog[open]')) return;
     if (e.target && e.target.matches && e.target.matches('input, textarea, select, [contenteditable="true"]')) return;
+    const techTextEl = document.getElementById('tech-text');
+    if (techTextEl && e.target instanceof Node && techTextEl.contains(e.target)) return;
+    if (dock && e.target instanceof Node && dock.contains(e.target)) return;
     const ctxMenu = document.getElementById('ctxMenu');
     if (ctxMenu && ctxMenu.classList.contains('is-open')) return;
     const cur = currentPage ? PAGES.indexOf(currentPage.dataset.page) : 0;
@@ -321,19 +285,20 @@ export function initNavigation(options = {}) {
     if (next > -1 && next !== cur) setPage(PAGES[next], true);
   });
 
+  actionLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      if (!dockHover && !dockKeyboard) setDockOpen(false, false);
+    });
+  });
+
   if (resumeBtn) {
     resumeBtn.addEventListener('click', () => {
       toast('Resume · soon');
-      if (REDUCED) return;
-      resumeBtn.classList.remove('nudge');
-      void resumeBtn.offsetWidth;
-      resumeBtn.classList.add('nudge');
-      resumeBtn.addEventListener('animationend', () => resumeBtn.classList.remove('nudge'), { once: true });
+      if (!dockHover && !dockKeyboard) setDockOpen(false, false);
     });
   }
 
   return {
-    intro,
     setPage,
   };
 }

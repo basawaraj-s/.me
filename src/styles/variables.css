@@ -4,15 +4,10 @@
 :root {
   --stamp: #ff1205;
   --ink: #000000;
-  --blue: #5a5de6;
-
-  --size: clamp(160px, 26vmin, 280px);
-  --placeholder: #d9d9d9;
 
   --font: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: var(--font);
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-sans: var(--font);
 
   --r-surface: 20px;
   --r-control: 10px;
@@ -62,7 +57,6 @@
   --slow: 420ms;
 
   --stage-radius: 0px;
-  --stage-radius-mobile: 0px;
   --stage-inset: 0px;
 }
 
@@ -70,8 +64,6 @@
   --bg: #09090b;
   --page-bg: #141416;
   --ink: #f6f8fc;
-  --stage-border: rgba(255, 255, 255, .08);
-  --stage-shadow: 0 0 0 1px rgba(0, 0, 0, .4), 0 8px 32px rgba(0, 0, 0, .45);
   --overlay-shadow: 0 4px 24px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .09);
   --text: #f6f8fc;
   --text-muted: rgba(246, 248, 252, .60);
@@ -79,9 +71,7 @@
   --stamp-ink: #ff4d42;
   --accent-rgb: 255, 77, 66;
   --pill-bg: rgba(28, 28, 28, .78);
-  --pill-bg-fallback: #1c1c1c;
   --pill-border: rgba(255, 255, 255, .09);
-  --pill-shadow: 0 1px 2px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .35);
   --icon-bg-hover: rgba(255, 255, 255, .08);
   --fg: rgba(255, 255, 255, .7);
   --fg-muted: rgba(255, 255, 255, .4);
@@ -116,8 +106,6 @@
   --bg: #ffffff;
   --page-bg: #ffffff;
   --ink: #000000;
-  --stage-border: rgba(0, 0, 0, .08);
-  --stage-shadow: 0 0 0 1px rgba(0, 0, 0, .02), 0 4px 20px rgba(0, 0, 0, .06);
   --overlay-shadow: 0 4px 24px rgba(0, 0, 0, .10), 0 0 0 1px rgba(0, 0, 0, .07);
   --text: #000000;
   --text-muted: rgba(0, 0, 0, .55);
@@ -125,9 +113,7 @@
   --stamp-ink: #ff1205;
   --accent-rgb: 255, 18, 5;
   --pill-bg: rgba(255, 255, 255, .86);
-  --pill-bg-fallback: #ffffff;
   --pill-border: rgba(0, 0, 0, .07);
-  --pill-shadow: 0 0 0 1px rgba(0, 0, 0, .02), 0 1px 2px rgba(0, 0, 0, .05), 0 8px 24px rgba(0, 0, 0, .08);
   --icon-bg-hover: rgba(0, 0, 0, .05);
   --fg: rgba(0, 0, 0, .62);
   --fg-muted: rgba(0, 0, 0, .35);

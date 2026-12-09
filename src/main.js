@@ -1,7 +1,6 @@
 import './styles/main.css';
 
 import { initIcons } from './modules/icons.js';
-import { initAvatar } from './modules/avatar.js';
 import { initGreeting } from './modules/greeting.js';
 import { initNavigation } from './modules/navigation.js';
 import { initThemeSlider } from './modules/themeSlider.js';
@@ -9,6 +8,7 @@ import { initContextMenu } from './modules/contextMenu.js';
 import { initCards } from './modules/cards.js';
 import { initProjects } from './modules/projects.js';
 import { initGlitchGrid } from './modules/glitchGrid.js';
+import { initTechText } from './modules/techText.js';
 import { toast } from './modules/toast.js';
 
 window.__portfolioReady = false;
@@ -33,11 +33,11 @@ function initSafely(name, initialize) {
 document.addEventListener('DOMContentLoaded', () => {
   // Preserve this order: icons and interactive features before the greeting.
   initSafely('initIcons', initIcons);
-  const avatar = initSafely('initAvatar', initAvatar);
   const navigation = initSafely('initNavigation', initNavigation);
   const theme = initSafely('initThemeSlider', initThemeSlider);
   initSafely('initCards', initCards);
   initSafely('initProjects', initProjects);
+  initSafely('initTechText', initTechText);
   const glitchGrid = initSafely('initGlitchGrid', initGlitchGrid);
   initSafely('initContextMenu', () =>
     initContextMenu({
@@ -48,8 +48,6 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
   const enterStage = () => {
-    navigation?.intro();
-    avatar?.resize();
     glitchGrid?.resize();
     const hash = window.location.hash.replace('#', '') || 'me';
     navigation?.setPage(hash, false);

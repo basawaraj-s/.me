@@ -2,89 +2,10 @@
    10 · RESPONSIVE & ADAPTIVE LAYOUT
    ============================================================ */
 
-/* ---------- TABLETS (561px - 860px) ---------- */
-@media (min-width: 561px) and (max-width: 860px) {
-  :root {
-    --size: clamp(120px, 18vmin, 168px);
-  }
-
-  .quality-band {
-    padding: 0;
-  }
-
-  .quality-band-name {
-    font-size: clamp(0.95rem, 1.5vw, 1.15rem);
-  }
-
-  .quality-quote-wrap {
-    align-items: center;
-  }
-
-  .quality-band-quote {
-    font-size: clamp(0.9rem, 1.35vw, 1.05rem);
-  }
-}
-
-/* ---------- MOBILE PHONES (<= 560px) ---------- */
-@media (max-width: 560px) {
-  :root {
-    --size: clamp(120px, 34vmin, 160px);
-  }
-
-  .me-hero {
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--s-4);
-  }
-
-  .quality-avatar {
-    order: 1;
-  }
-
-  .quality-band {
-    order: 2;
-    position: relative;
-    top: auto;
-    left: auto;
-    transform: none;
-    width: 100%;
-    height: auto;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: var(--s-2);
-    padding: 0 var(--s-4);
-    text-align: center;
-  }
-
-  .quality-band-name {
-    font-size: clamp(1.2rem, 5vw, 1.45rem);
-    font-weight: 700;
-    letter-spacing: -0.025em;
-  }
-
-  .quality-quote-wrap {
-    align-items: center;
-  }
-
-  .quality-band-quote {
-    display: block;
-    font-family: var(--font);
-    font-size: clamp(0.95rem, 3.6vw, 1.05rem);
-    font-weight: 500;
-    font-style: normal;
-    color: var(--text-muted);
-    white-space: normal;
-    text-wrap: balance;
-  }
-
-  .quality-bio {
-    font-size: clamp(0.9rem, 3.8vw, 1.02rem);
-    line-height: 1.65;
-    padding-inline: 0;
+/* ---------- TABLETS & NARROW DESKTOPS (<= 960px) ---------- */
+@media (max-width: 960px) {
+  .page__inner {
+    padding-bottom: max(88px, calc(env(safe-area-inset-bottom, 0px) + var(--s-8)));
   }
 }
 
@@ -118,7 +39,7 @@
   .page__inner {
     padding-top: max(var(--s-6), calc(env(safe-area-inset-top, 0px) + var(--s-5)));
     padding-right: max(var(--s-4), env(safe-area-inset-right, 0px));
-    padding-bottom: max(var(--s-7), calc(env(safe-area-inset-bottom, 0px) + var(--s-6)));
+    padding-bottom: max(var(--s-8), calc(env(safe-area-inset-bottom, 0px) + var(--s-7)));
     padding-left: max(var(--s-4), env(safe-area-inset-left, 0px));
   }
 
@@ -161,27 +82,23 @@
   .ldock {
     left: max(var(--s-3), env(safe-area-inset-left, 0px));
   }
+
+  .quote-dock__stage {
+    --qd-bleed: var(--s-3);
+  }
 }
 
 /* ---------- SHORT VIEWPORTS / MOBILE LANDSCAPE (<= 500px height) ---------- */
 @media (max-height: 500px) {
-  :root {
-    --size: clamp(100px, 28vmin, 140px);
-  }
-
   .page__inner {
     padding-top: var(--s-5);
-    padding-bottom: var(--s-6);
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
   }
 
   #page-me.is-active,
   .page-section[data-page="me"].is-active {
     gap: var(--s-4);
     margin-block: 0;
-  }
-
-  .me-hero {
-    gap: var(--s-3);
   }
 }
 
@@ -192,22 +109,13 @@
   }
 
   .page__inner {
-    padding: clamp(56px, 7vh, 72px) var(--page-gutter) calc(24px + env(safe-area-inset-bottom, 0px));
+    padding: clamp(56px, 7vh, 72px) var(--page-gutter) calc(96px + env(safe-area-inset-bottom, 0px));
   }
 }
 
 /* ---------- REDUCED MOTION (Aligned with Animate UI Rule A1) ---------- */
 @media (prefers-reduced-motion: reduce) {
   .hellos.explode .char {
-    animation: none !important;
-  }
-
-  .item {
-    opacity: 1 !important;
-    transform: none !important;
-  }
-
-  .label__text > span {
     animation: none !important;
   }
 

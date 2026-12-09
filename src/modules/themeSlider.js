@@ -204,6 +204,8 @@ export function initThemeSlider() {
     const color = target === 'dark' ? '#09090b' : '#ffffff';
     metaThemeColors.forEach(meta => meta.setAttribute('content', color));
 
+    document.dispatchEvent(new CustomEvent('themechange', { detail: { theme: target } }));
+
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         document.documentElement.classList.remove('no-theme-transition');
@@ -381,6 +383,11 @@ export function initThemeSlider() {
       triggerToggle();
     }
   });
+
+  /* Cancel active drag if viewport resizes so split geometry never goes stale */
+  window.addEventListener('resize', () => {
+    if (isDragging) onPointerCancel();
+  }, { passive: true });
 
   /* Global 'T' keyboard shortcut to toggle theme */
   window.addEventListener('keydown', (e) => {
