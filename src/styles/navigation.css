@@ -1,21 +1,20 @@
 /* ============================================================
-   06 · UNIFIED LIQUID DOCK NAVBAR (4px spacing scale)
+   06 · LIQUID DOCK NAVBAR (Bottom-left, 4px spacing scale)
    ============================================================ */
 .ldock {
-  --ld-bg: var(--page-bg);
-  --ld-surface: var(--pill-bg);
-  --ld-line: var(--pill-border);
-  --ld-fg: var(--fg);
-  --ld-ink: var(--ink);
-  --ld-fill: rgba(var(--accent-rgb), 0.12);
-  --ld-accent-grad: linear-gradient(135deg, var(--stamp) 0%, color-mix(in srgb, var(--stamp-ink) 72%, #ff7a45) 100%);
-  --ld-shadow: var(--overlay-shadow);
+  --ld-bg: #ffffff;
+  --ld-surface: rgba(255, 255, 255, .88);
+  --ld-line: rgba(0, 0, 0, .08);
+  --ld-fg: #666666;
+  --ld-ink: #18181b;
+  --ld-fill: rgba(0, 0, 0, .06);
+  --ld-shadow: 0 0 0 1px var(--ld-line), 0 1px 2px rgba(0, 0, 0, .04), 0 8px 24px -8px rgba(0, 0, 0, .14);
   --ld-spring: cubic-bezier(.22, 1.25, .36, 1);
   --ld-ease: cubic-bezier(.22, 1, .36, 1);
-  --ld-motion-ease: cubic-bezier(.2, .8, .2, 1);
-  --ld-size: 56px;
-  --ld-item-h: 48px;
+  --ld-size: 48px;
+  --ld-item-h: 40px;
 
+  color-scheme: light;
   position: fixed;
   left: max(var(--page-gutter), calc((100vw - var(--page-max)) / 2));
   bottom: calc(24px + env(safe-area-inset-bottom, 0px));
@@ -23,8 +22,9 @@
   height: var(--ld-size);
   padding: 4px;
   border: 0;
-  border-radius: calc(var(--ld-size) / 2);
-  background: var(--ld-surface);
+  border-radius: 16px;
+  background-color: var(--ld-surface);
+  background-image: linear-gradient(135deg, rgba(var(--accent-rgb), 0.08) 0%, rgba(var(--accent-rgb), 0.02) 55%, transparent 100%);
   box-shadow: var(--ld-shadow);
   overflow: hidden;
   z-index: 100;
@@ -32,23 +32,21 @@
   -webkit-backdrop-filter: blur(16px) saturate(130%);
   transition:
     width 480ms var(--ld-spring),
-    height 380ms var(--ld-spring),
     border-radius 480ms var(--ld-spring),
-    background-color 280ms var(--ld-ease),
-    transform 0.28s var(--ld-motion-ease);
+    background-color 280ms var(--ld-ease);
   isolation: isolate;
   font: 14px/1.5 var(--font);
-  animation: ld-rise 0.5s var(--ld-motion-ease) backwards;
 }
 
-.ldock:not([data-open="true"]):has(.ld-trigger:hover),
-.ldock:not([data-open="true"]):has(.ld-trigger:focus-visible) {
-  transform: translateY(-2px);
-}
-
-.ldock:not([data-open="true"]):has(.ld-trigger:active) {
-  transform: translateY(0) scale(.96);
-  transition-duration: .09s;
+[data-theme="dark"] .ldock {
+  color-scheme: dark;
+  --ld-bg: #101012;
+  --ld-surface: rgba(28, 28, 30, .9);
+  --ld-line: rgba(255, 255, 255, .10);
+  --ld-fg: #a1a1aa;
+  --ld-ink: #ffffff;
+  --ld-fill: rgba(255, 255, 255, .09);
+  --ld-shadow: 0 0 0 1px var(--ld-line), 0 1px 2px rgba(0, 0, 0, .35), 0 8px 24px -8px rgba(0, 0, 0, .55);
 }
 
 .ldock,
@@ -57,118 +55,68 @@
 }
 
 .ldock[data-open="true"] {
-  width: var(--ld-open-w, 377px);
-  height: var(--ld-size);
+  width: var(--ld-open-w, 325px);
   max-width: calc(100vw - 24px);
-  border-radius: calc(var(--ld-size) / 2);
+  border-radius: 16px;
 }
 
-/* Shared interactive pill item (tabs, links, resume, trigger) */
+/* Shared icon-only dock item & trigger */
 .ldock .ld-trigger,
 .ldock .ld-item {
-  position: relative;
-  overflow: hidden;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   width: var(--ld-item-h);
   height: var(--ld-item-h);
-  flex: 0 0 auto;
-  border: 1px solid transparent;
-  border-radius: 999px;
+  flex: 0 0 var(--ld-item-h);
+  border: 0;
+  border-radius: 12px;
   background: transparent;
   color: var(--ld-fg);
   text-decoration: none;
   cursor: pointer;
-  padding: 0;
-  white-space: nowrap;
-  -webkit-tap-highlight-color: transparent;
-  transition:
-    color 0.34s var(--ld-motion-ease),
-    transform 0.28s var(--ld-motion-ease),
-    border-color 0.28s var(--ld-motion-ease),
-    opacity 150ms ease,
-    filter 220ms ease;
-}
-
-/* Bottom-up accent gradient fill wipe layer */
-.ldock .ld-trigger::before,
-.ldock .ld-item::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background: var(--ld-accent-grad);
-  transform: translateY(101%);
-  transition: transform 0.34s var(--ld-motion-ease);
-  pointer-events: none;
-}
-
-.ldock .ld-trigger:hover::before,
-.ldock .ld-trigger:focus-visible::before,
-.ldock .ld-item:hover::before,
-.ldock .ld-item:focus-visible::before {
-  transform: translateY(0);
-}
-
-.ldock .ld-label,
-.ldock svg {
   position: relative;
-  z-index: 1;
-}
-
-.ldock .ld-label {
-  display: inline-block;
-  line-height: 1;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .ldock svg {
-  width: 20px;
-  height: 20px;
+  width: 18px;
+  height: 18px;
   flex-shrink: 0;
-  stroke-width: 1.5;
-  transition: transform 0.34s var(--ld-motion-ease);
-}
-
-/* Trigger button (collapsed 56x56 desktop / 52x52 <=640px) */
-.ldock .ld-trigger {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: var(--ld-size);
-  height: var(--ld-size);
-  padding: 0;
-  background: var(--ld-surface);
-  color: var(--ld-ink);
-  border-color: var(--ld-line);
-  z-index: 3;
-}
-
-.ldock .ld-trigger::before {
-  background: var(--ld-accent-grad);
-}
-
-.ldock .ld-trigger:hover,
-.ldock .ld-trigger:focus-visible {
-  color: #ffffff;
-  border-color: transparent;
+  stroke-width: 1.65;
+  transition: transform 300ms var(--ld-spring);
 }
 
 .ldock .ld-trigger:hover svg,
-.ldock .ld-trigger:focus-visible svg {
-  transform: scale(1.12);
+.ldock .ld-item:hover svg {
+  transform: translateY(-1px) scale(1.06);
 }
 
-.ldock[data-open="true"] .ld-trigger {
-  opacity: 0;
-  pointer-events: none;
-  transform: scale(.8);
+.ldock .ld-trigger:active svg,
+.ldock .ld-item:active svg {
+  transform: scale(.9);
 }
 
 .ldock .ld-trigger:focus-visible,
 .ldock .ld-item:focus-visible {
   outline: 2px solid var(--stamp);
   outline-offset: -2px;
+}
+
+/* Trigger button */
+.ldock .ld-trigger {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  color: var(--ld-ink);
+  z-index: 3;
+  transition: opacity 130ms ease, transform 300ms var(--ld-ease);
+}
+
+.ldock[data-open="true"] .ld-trigger {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(.8);
 }
 
 /* Expanded rail */
@@ -185,9 +133,6 @@
   overflow-y: visible;
   scrollbar-width: none;
   pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 140ms ease, visibility 0s linear 140ms;
 }
 
 .ldock .ld-rail::-webkit-scrollbar {
@@ -196,9 +141,6 @@
 
 .ldock[data-open="true"] .ld-rail {
   pointer-events: auto;
-  opacity: 1;
-  visibility: visible;
-  transition: opacity 180ms ease, visibility 0s linear 0s;
 }
 
 .ldock .ld-tabs,
@@ -211,12 +153,12 @@
 
 .ldock .ld-sep {
   width: 1px;
-  height: 22px;
+  height: 20px;
   flex: 0 0 1px;
   margin: 0 4px;
   background: var(--ld-line);
   opacity: 0;
-  transition: opacity 200ms ease;
+  transition: opacity 180ms ease;
 }
 
 .ldock[data-open="true"] .ld-sep {
@@ -227,9 +169,9 @@
 .ldock .ld-thumb {
   position: absolute;
   inset: 0 auto 0 0;
-  width: var(--ld-thumb-w, 48px);
+  width: var(--ld-thumb-w, var(--ld-item-h));
   height: var(--ld-item-h);
-  border-radius: 999px;
+  border-radius: 12px;
   background: var(--ld-fill);
   transform: translateX(var(--ld-thumb-x, 0px));
   transition:
@@ -249,73 +191,39 @@
   opacity: 0;
   transform: translateX(-8px) scale(.8);
   filter: blur(3px);
+  transition:
+    opacity 150ms ease,
+    transform 420ms var(--ld-spring),
+    filter 220ms ease,
+    color 180ms ease,
+    background-color 180ms ease;
 }
 
 .ldock[data-open="true"] .ld-item {
   opacity: 1;
   transform: none;
   filter: none;
-  transition:
-    color 0.34s var(--ld-motion-ease),
-    transform 0.28s var(--ld-motion-ease),
-    border-color 0.28s var(--ld-motion-ease),
-    opacity 150ms ease calc(var(--ld-i) * 24ms),
-    filter 220ms ease calc(var(--ld-i) * 24ms);
+  transition-delay:
+    calc(var(--ld-i) * 28ms),
+    calc(var(--ld-i) * 28ms),
+    calc(var(--ld-i) * 28ms),
+    0ms,
+    0ms;
 }
 
-.ldock .ld-item[aria-current="page"] {
-  color: var(--stamp-ink);
+.ldock .ld-item[aria-current="page"],
+.ldock .ld-item:hover {
+  color: var(--ld-ink);
 }
 
-.ldock[data-open="true"] .ld-item:hover,
-.ldock[data-open="true"] .ld-item:focus-visible {
-  color: #ffffff;
-  transform: translateY(-2px);
+.ldock .ld-item:hover:not([aria-current="page"]):not(.ld-resume) {
+  background: var(--ld-fill);
 }
 
-.ldock[data-open="true"] .ld-item:active {
-  transform: translateY(0) scale(.96);
-  transition-duration: .09s;
-}
-
-/* Outbound social links micro-motion */
-.ldock[data-open="true"] .ld-link--outbound:hover svg,
-.ldock[data-open="true"] .ld-link--outbound:focus-visible svg {
-  transform: translate(2px, -2px);
-}
-
-/* Accent-bordered Resume button */
-.ldock .ld-resume {
-  background: rgba(var(--accent-rgb), 0.1);
-  color: var(--stamp-ink);
-  border-color: rgba(var(--accent-rgb), 0.28);
-}
-
-.ldock .ld-resume::before {
-  background: var(--ld-accent-grad);
-}
-
-.ldock[data-open="true"] .ld-resume:hover,
-.ldock[data-open="true"] .ld-resume:focus-visible {
-  color: #ffffff;
-  border-color: transparent;
-}
-
-.ldock[data-open="true"] .ld-resume:hover svg,
-.ldock[data-open="true"] .ld-resume:focus-visible svg {
-  transform: scale(1.12);
-}
-
-@keyframes ld-rise {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.ldock .ld-resume,
+.ldock .ld-resume:hover {
+  background: var(--ld-ink);
+  color: var(--ld-bg);
 }
 
 /* Suppress entrance animation in theme split clone */
@@ -325,34 +233,20 @@
   transition: none !important;
 }
 
-/* Mobile & narrow viewports (<= 640px): single-row icon dock */
-@media (max-width: 640px) {
-  .ldock {
-    --ld-size: 52px;
-    --ld-item-h: 44px;
-  }
-
-  .ldock[data-open="true"] {
-    width: var(--ld-open-w, 349px);
-    max-width: calc(100vw - 24px);
-    height: var(--ld-size);
-    border-radius: calc(var(--ld-size) / 2);
-  }
-}
-
+/* Compact mobile */
 @media (max-width: 380px) {
   .ldock {
-    --ld-size: 46px;
-    --ld-item-h: 38px;
+    --ld-size: 44px;
+    --ld-item-h: 36px;
   }
 
   .ldock[data-open="true"] {
-    width: var(--ld-open-w, 307px);
+    width: var(--ld-open-w, 297px);
   }
 
   .ldock svg {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
   }
 }
 
